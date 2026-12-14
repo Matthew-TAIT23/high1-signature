@@ -1,0 +1,417 @@
+{
+ "site": {
+  "name": "하이원 시그니처 미디어 공연",
+  "season": "2026",
+  "intro": "LED 월에서 펼쳐지는 화려한 미디어와 음악, 무용이 어우러진 융복합 퍼포먼스. 그랜드호텔 4층 카지노 입구에서 만나보세요.",
+  "venue": "하이원 그랜드호텔 컨벤션타워",
+  "address": "강원특별자치도 정선군 사북읍 하이원길 265",
+  "time": "",
+  "email": "",
+  "phone": "033-590-3621",
+  "spot": "4층 카지노 입구 LED 월",
+  "period": "",
+  "fee": "무료",
+  "team": "관광콘텐츠팀",
+  "runtime": "회당 약 20분",
+  "sns": [
+   {
+    "name": "인스타그램",
+    "url": "https://www.instagram.com/high1_resort"
+   },
+   {
+    "name": "유튜브",
+    "url": "https://www.youtube.com/user/highonestory"
+   },
+   {
+    "name": "페이스북",
+    "url": "https://www.facebook.com/high1forcs"
+   },
+   {
+    "name": "블로그",
+    "url": "https://blog.naver.com/high1blog"
+   },
+   {
+    "name": "홈페이지",
+    "url": "https://www.high1.com"
+   }
+  ],
+  "map": "하이원 그랜드호텔 컨벤션타워",
+  "originals": true,
+  "keyvisual": {
+   "thumb": "thumbs/743a57dd8341.jpg",
+   "src": "web/743a57dd8341.jpg",
+   "w": 800,
+   "h": 300,
+   "name": "keyvisual.jpg"
+  }
+ },
+ "updated": "2026-12-14 17:45",
+ "works": [
+  {
+   "id": "w-1",
+   "title": "세레나의 모험",
+   "season": "2026 상반기",
+   "line": "하늘의 세계와 땅의 세계, 두 세계를 잇는 모험",
+   "venue": "",
+   "desc": "하늘의 세계와 땅의 세계, 서로 닿을 수 없는 두 공간을 배경으로 펼쳐지는 판타지 퍼포먼스 공연입니다. 하늘을 사랑하는 소년 스카이와 새로운 세계를 꿈꾸는 세레나의 만남, 그리고 두 사람이 함께 떠나는 모험을 LED 월의 몰입감 있는 미디어 연출과 라이브 퍼포먼스로 그려냅니다. 경계를 넘어 서로를 알아 가는 두 사람의 이야기를 통해 새로운 세상을 향한 설렘과, 이별 뒤에도 이어지는 마음의 의미를 전합니다.",
+   "period": "2026.05.01 ~ 2026.06.30",
+   "times": [
+    {
+     "days": "매일",
+     "time": "17:40 ~ 18:00"
+    },
+    {
+     "days": "토·공휴일",
+     "time": "15:00 ~ 15:20"
+    }
+   ],
+   "scenes": [
+    {
+     "t": null,
+     "label": "두 개의 세계",
+     "text": "하늘의 세계와 땅의 세계, 서로 닿을 수 없는 두 공간에서 인물들은 각자의 삶을 살아간다.",
+     "img": {
+      "thumb": "thumbs/68b163a9a9ed.jpg",
+      "src": "web/68b163a9a9ed.jpg",
+      "w": 666,
+      "h": 372,
+      "name": "01.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "경계를 넘은 만남",
+     "text": "하늘을 사랑하는 소년 스카이는 일상 속에서 새로운 세계를 꿈꾸는 세레나와 우연히 만나게 된다.",
+     "img": {
+      "thumb": "thumbs/54e264060c43.jpg",
+      "src": "web/54e264060c43.jpg",
+      "w": 666,
+      "h": 372,
+      "name": "02.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "더 넓은 세상",
+     "text": "스카이와 세레나의 모험이 시작되고, 두 사람은 서로의 이야기를 알게 된다.",
+     "img": {
+      "thumb": "thumbs/9613dfbdc212.jpg",
+      "src": "web/9613dfbdc212.jpg",
+      "w": 675,
+      "h": 372,
+      "name": "03.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "새로운 세계",
+     "text": "세레나는 낯선 땅의 세계에 설렘을 느끼고, 스카이와 함께하며 두 사람의 감정은 점점 깊어진다.",
+     "img": {
+      "thumb": "thumbs/dc0a3da02d22.jpg",
+      "src": "web/dc0a3da02d22.jpg",
+      "w": 654,
+      "h": 372,
+      "name": "04.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "이어지는 이야기",
+     "text": "이별의 순간이 찾아온다. 함께할 수는 없지만, 서로를 향한 마음과 약속은 남는다.",
+     "img": {
+      "thumb": "thumbs/8785c2c7ad9b.jpg",
+      "src": "web/8785c2c7ad9b.jpg",
+      "w": 675,
+      "h": 372,
+      "name": "05.jpg"
+     }
+    }
+   ],
+   "cover": {
+    "thumb": "thumbs/e65586715be7.jpg",
+    "src": "web/e65586715be7.jpg",
+    "w": 800,
+    "h": 411,
+    "name": "thumb.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "works/1_세레나의 모험/video.mp4"
+   },
+   "info": {
+    "thumb": "thumbs/6d545bceab75.jpg",
+    "src": "web/6d545bceab75.jpg",
+    "w": 800,
+    "h": 600,
+    "name": "info.jpg"
+   },
+   "photos": [],
+   "cards": [
+    {
+     "thumb": "thumbs/8382efeb38de.jpg",
+     "src": "web/8382efeb38de.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "01.jpg"
+    },
+    {
+     "thumb": "thumbs/74f1528f7144.jpg",
+     "src": "web/74f1528f7144.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "05.jpg"
+    }
+   ]
+  },
+  {
+   "id": "w-2",
+   "title": "프렌즈 (FRIENDS)",
+   "season": "2026 상반기",
+   "line": "다시 만난 친구들, 무대 위에서 되살아나는 꿈",
+   "venue": "",
+   "desc": "꿈을 접고 평범하게 살아가던 친구들이 다시 모여, 가장 빛났던 시절의 꿈을 무대 위에 되살리는 공연입니다. 가수, 댄서, 마술사, 히어로를 꿈꾸던 이들의 이야기를 노래와 댄스, 마술, 미디어 연출로 풀어내며 화려했던 꿈과 평범한 현실 사이의 감정을 따뜻하게 그려냅니다. 지금 이 순간을 살아가는 우리 모두가 진짜 히어로라는 메시지로 관객에게 공감과 응원을 전합니다.",
+   "period": "2026.05.01 ~ 2026.06.30",
+   "times": [
+    {
+     "days": "매일",
+     "time": "20:00 ~ 20:20"
+    }
+   ],
+   "scenes": [
+    {
+     "t": null,
+     "label": "다시 만난 우리",
+     "text": "꿈을 접고 평범하게 살아가던 친구들이 오랜만에 재회한다.",
+     "img": {
+      "thumb": "thumbs/409119733d6f.jpg",
+      "src": "web/409119733d6f.jpg",
+      "w": 474,
+      "h": 264,
+      "name": "01.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "꿈꾸는 무대",
+     "text": "노래를 시작으로, 가장 빛났던 과거의 순간들을 떠올린다.",
+     "img": {
+      "thumb": "thumbs/b6ce343116d7.jpg",
+      "src": "web/b6ce343116d7.jpg",
+      "w": 474,
+      "h": 261,
+      "name": "02.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "빛나는 모습",
+     "text": "가수, 댄서, 마술사, 히어로였던 그들은 각자의 꿈을 무대 위에서 되살려낸다.",
+     "img": {
+      "thumb": "thumbs/d30ec002c98f.jpg",
+      "src": "web/d30ec002c98f.jpg",
+      "w": 477,
+      "h": 264,
+      "name": "03.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "그때와 지금",
+     "text": "화려했던 꿈과 달리 평범해진 현실 앞에서 씁쓸한 감정을 나눈다.",
+     "img": {
+      "thumb": "thumbs/7014e41755f6.jpg",
+      "src": "web/7014e41755f6.jpg",
+      "w": 474,
+      "h": 261,
+      "name": "04.jpg"
+     }
+    },
+    {
+     "t": null,
+     "label": "오늘을 사는 우리",
+     "text": "그러나 지금 이 순간을 살아가는 우리 모두가 진짜 히어로임을 깨닫는다.",
+     "img": {
+      "thumb": "thumbs/a267e0b7f74e.jpg",
+      "src": "web/a267e0b7f74e.jpg",
+      "w": 477,
+      "h": 261,
+      "name": "05.jpg"
+     }
+    }
+   ],
+   "cover": {
+    "thumb": "thumbs/ba9887301b8c.jpg",
+    "src": "web/ba9887301b8c.jpg",
+    "w": 800,
+    "h": 411,
+    "name": "thumb.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "works/2_FRIENDS/video.mp4"
+   },
+   "info": {
+    "thumb": "thumbs/7eba1bcbce39.jpg",
+    "src": "web/7eba1bcbce39.jpg",
+    "w": 800,
+    "h": 600,
+    "name": "info.jpg"
+   },
+   "photos": [],
+   "cards": [
+    {
+     "thumb": "thumbs/5b295509871c.jpg",
+     "src": "web/5b295509871c.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "01.jpg"
+    }
+   ]
+  },
+  {
+   "id": "w-3",
+   "title": "조선의 비트",
+   "season": "2026 하반기",
+   "line": "오랜 전통의 결 위에, 새로운 시대의 리듬을 새기다",
+   "venue": "",
+   "desc": "6가지 한국적 소재에 담긴 전통의 미감과 정서를 현대적인 댄스 퍼포먼스와 미디어 연출로 재구성한 공연입니다. 우리 전통문화를 오늘의 콘텐츠로 적극 활용하여 계승을 넘어 확장과 재창조의 가능성으로 이어가고자 하였습니다. 이를 통해 한국 전통문화의 우수성과 K-컬처의 창조적 에너지를 함께 보여주고자 합니다.",
+   "period": "2026.08.01 ~ 2027.01.05",
+   "times": [
+    {
+     "days": "매일",
+     "time": "17:40 ~ 18:00"
+    },
+    {
+     "days": "토·공휴일",
+     "time": "15:30 ~ 15:50"
+    }
+   ],
+   "scenes": [],
+   "cover": {
+    "thumb": "thumbs/04d27486f9a6.jpg",
+    "src": "web/04d27486f9a6.jpg",
+    "w": 800,
+    "h": 600,
+    "name": "thumb.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "works/3_조선의 비트/video.mp4"
+   },
+   "info": {
+    "thumb": "thumbs/0c2a758fd970.jpg",
+    "src": "web/0c2a758fd970.jpg",
+    "w": 800,
+    "h": 600,
+    "name": "info.jpg"
+   },
+   "photos": [
+    {
+     "thumb": "thumbs/aa3b3d912c0b.jpg",
+     "src": "web/aa3b3d912c0b.jpg",
+     "w": 800,
+     "h": 587,
+     "name": "현장_01.jpg",
+     "kind": "show",
+     "work": "w-3",
+     "original": "works/3_조선의 비트/photos/현장_01.jpg"
+    }
+   ],
+   "cards": [
+    {
+     "thumb": "thumbs/2fccc06eef22.jpg",
+     "src": "web/2fccc06eef22.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "01.jpg"
+    }
+   ]
+  },
+  {
+   "id": "w-4",
+   "title": "사이버 비트",
+   "season": "2026 하반기",
+   "line": "미래의 감각이 시작되는 곳",
+   "venue": "",
+   "desc": "미래를 주제로 한 감각적인 댄스 퍼포먼스와 미디어 융복합 무대로 구성된 공연입니다. 변화와 속도, 연결과 확장의 이미지를 현대적인 무대 언어로 풀어내며, 새로운 시대가 지닌 에너지를 역동적으로 그려냅니다. 기술과 예술의 경계를 넘나드는 이번 무대는 미래 콘텐츠가 지닌 창조적 가능성과 몰입감 있는 퍼포먼스의 매력을 동시에 선사합니다.",
+   "period": "2026.08.01 ~ 2027.01.05",
+   "times": [
+    {
+     "days": "매일",
+     "time": "20:00 ~ 20:20"
+    }
+   ],
+   "scenes": [],
+   "cover": {
+    "thumb": "thumbs/712785bbab4b.jpg",
+    "src": "web/712785bbab4b.jpg",
+    "w": 800,
+    "h": 411,
+    "name": "thumb.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "works/4_사이버 비트/video.mp4"
+   },
+   "info": {
+    "thumb": "thumbs/60c8e9b8ef31.jpg",
+    "src": "web/60c8e9b8ef31.jpg",
+    "w": 800,
+    "h": 600,
+    "name": "info.jpg"
+   },
+   "photos": [],
+   "cards": [
+    {
+     "thumb": "thumbs/7593f3745698.jpg",
+     "src": "web/7593f3745698.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "01.jpg"
+    },
+    {
+     "thumb": "thumbs/e7936482243c.jpg",
+     "src": "web/e7936482243c.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "05.jpg"
+    }
+   ]
+  }
+ ],
+ "phototime": [],
+ "making": {
+  "title": "Behind the Scenes",
+  "desc": "2026 시그니처 미디어 공연이 무대에 오르기까지의 과정을 담았습니다.",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "연습"
+   },
+   {
+    "t": 3,
+    "label": "무대 셋업"
+   },
+   {
+    "t": 6,
+    "label": "포털 문 소품 제작"
+   },
+   {
+    "t": 9,
+    "label": "리허설"
+   }
+  ],
+  "cover": {
+   "thumb": "thumbs/9ff908d064cd.jpg",
+   "src": "web/9ff908d064cd.jpg",
+   "w": 800,
+   "h": 500,
+   "name": "poster.jpg"
+  },
+  "video": {
+   "type": "file",
+   "src": "making/video.mp4"
+  }
+ },
+ "sample": true
+}
