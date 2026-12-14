@@ -45,7 +45,7 @@
    "name": "keyvisual.jpg"
   }
  },
- "updated": "2026-12-14 17:45",
+ "updated": "2026-12-14 19:27",
  "works": [
   {
    "id": "w-1",
@@ -71,8 +71,8 @@
      "label": "두 개의 세계",
      "text": "하늘의 세계와 땅의 세계, 서로 닿을 수 없는 두 공간에서 인물들은 각자의 삶을 살아간다.",
      "img": {
-      "thumb": "thumbs/68b163a9a9ed.jpg",
-      "src": "web/68b163a9a9ed.jpg",
+      "thumb": "thumbs/c92cfc53e136.jpg",
+      "src": "web/c92cfc53e136.jpg",
       "w": 666,
       "h": 372,
       "name": "01.jpg"
@@ -83,8 +83,8 @@
      "label": "경계를 넘은 만남",
      "text": "하늘을 사랑하는 소년 스카이는 일상 속에서 새로운 세계를 꿈꾸는 세레나와 우연히 만나게 된다.",
      "img": {
-      "thumb": "thumbs/54e264060c43.jpg",
-      "src": "web/54e264060c43.jpg",
+      "thumb": "thumbs/0d6b824fb92a.jpg",
+      "src": "web/0d6b824fb92a.jpg",
       "w": 666,
       "h": 372,
       "name": "02.jpg"
@@ -95,8 +95,8 @@
      "label": "더 넓은 세상",
      "text": "스카이와 세레나의 모험이 시작되고, 두 사람은 서로의 이야기를 알게 된다.",
      "img": {
-      "thumb": "thumbs/9613dfbdc212.jpg",
-      "src": "web/9613dfbdc212.jpg",
+      "thumb": "thumbs/95c3b5ebc8d2.jpg",
+      "src": "web/95c3b5ebc8d2.jpg",
       "w": 675,
       "h": 372,
       "name": "03.jpg"
@@ -107,8 +107,8 @@
      "label": "새로운 세계",
      "text": "세레나는 낯선 땅의 세계에 설렘을 느끼고, 스카이와 함께하며 두 사람의 감정은 점점 깊어진다.",
      "img": {
-      "thumb": "thumbs/dc0a3da02d22.jpg",
-      "src": "web/dc0a3da02d22.jpg",
+      "thumb": "thumbs/9e528b2c8529.jpg",
+      "src": "web/9e528b2c8529.jpg",
       "w": 654,
       "h": 372,
       "name": "04.jpg"
@@ -119,8 +119,8 @@
      "label": "이어지는 이야기",
      "text": "이별의 순간이 찾아온다. 함께할 수는 없지만, 서로를 향한 마음과 약속은 남는다.",
      "img": {
-      "thumb": "thumbs/8785c2c7ad9b.jpg",
-      "src": "web/8785c2c7ad9b.jpg",
+      "thumb": "thumbs/1d4747e335b7.jpg",
+      "src": "web/1d4747e335b7.jpg",
       "w": 675,
       "h": 372,
       "name": "05.jpg"
@@ -128,19 +128,19 @@
     }
    ],
    "cover": {
-    "thumb": "thumbs/e65586715be7.jpg",
-    "src": "web/e65586715be7.jpg",
+    "thumb": "thumbs/dc22eec37613.jpg",
+    "src": "web/dc22eec37613.jpg",
     "w": 800,
     "h": 411,
     "name": "thumb.jpg"
    },
    "video": {
     "type": "file",
-    "src": "works/1_세레나의 모험/video.mp4"
+    "src": "works/1_serena/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/6d545bceab75.jpg",
-    "src": "web/6d545bceab75.jpg",
+    "thumb": "thumbs/d2df6547a7a2.jpg",
+    "src": "web/d2df6547a7a2.jpg",
     "w": 800,
     "h": 600,
     "name": "info.jpg"
@@ -148,15 +148,15 @@
    "photos": [],
    "cards": [
     {
-     "thumb": "thumbs/8382efeb38de.jpg",
-     "src": "web/8382efeb38de.jpg",
+     "thumb": "thumbs/2ec283db1fa0.jpg",
+     "src": "web/2ec283db1fa0.jpg",
      "w": 800,
      "h": 800,
      "name": "01.jpg"
     },
     {
-     "thumb": "thumbs/74f1528f7144.jpg",
-     "src": "web/74f1528f7144.jpg",
+     "thumb": "thumbs/7f4602777414.jpg",
+     "src": "web/7f4602777414.jpg",
      "w": 800,
      "h": 800,
      "name": "05.jpg"
@@ -288,39 +288,39 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/04d27486f9a6.jpg",
-    "src": "web/04d27486f9a6.jpg",
+    "thumb": "thumbs/8f80a04c2301.jpg",
+    "src": "web/8f80a04c2301.jpg",
     "w": 800,
     "h": 600,
     "name": "thumb.jpg"
    },
    "video": {
     "type": "file",
-    "src": "works/3_조선의 비트/video.mp4"
+    "src": "works/3_joseon/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/0c2a758fd970.jpg",
-    "src": "web/0c2a758fd970.jpg",
+    "thumb": "thumbs/54bd8ff3c430.jpg",
+    "src": "web/54bd8ff3c430.jpg",
     "w": 800,
     "h": 600,
     "name": "info.jpg"
    },
    "photos": [
     {
-     "thumb": "thumbs/aa3b3d912c0b.jpg",
-     "src": "web/aa3b3d912c0b.jpg",
+     "thumb": "thumbs/5d9d2054e5d7.jpg",
+     "src": "web/5d9d2054e5d7.jpg",
      "w": 800,
      "h": 587,
-     "name": "현장_01.jpg",
+     "name": "photo_01.jpg",
      "kind": "show",
      "work": "w-3",
-     "original": "works/3_조선의 비트/photos/현장_01.jpg"
+     "original": "works/3_joseon/photos/photo_01.jpg"
     }
    ],
    "cards": [
     {
-     "thumb": "thumbs/2fccc06eef22.jpg",
-     "src": "web/2fccc06eef22.jpg",
+     "thumb": "thumbs/c3755376b403.jpg",
+     "src": "web/c3755376b403.jpg",
      "w": 800,
      "h": 800,
      "name": "01.jpg"
@@ -343,19 +343,19 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/712785bbab4b.jpg",
-    "src": "web/712785bbab4b.jpg",
+    "thumb": "thumbs/8a6f18050519.jpg",
+    "src": "web/8a6f18050519.jpg",
     "w": 800,
     "h": 411,
     "name": "thumb.jpg"
    },
    "video": {
     "type": "file",
-    "src": "works/4_사이버 비트/video.mp4"
+    "src": "works/4_cyber/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/60c8e9b8ef31.jpg",
-    "src": "web/60c8e9b8ef31.jpg",
+    "thumb": "thumbs/6e1de364fd8d.jpg",
+    "src": "web/6e1de364fd8d.jpg",
     "w": 800,
     "h": 600,
     "name": "info.jpg"
@@ -363,15 +363,15 @@
    "photos": [],
    "cards": [
     {
-     "thumb": "thumbs/7593f3745698.jpg",
-     "src": "web/7593f3745698.jpg",
+     "thumb": "thumbs/1e7f0cdeaa88.jpg",
+     "src": "web/1e7f0cdeaa88.jpg",
      "w": 800,
      "h": 800,
      "name": "01.jpg"
     },
     {
-     "thumb": "thumbs/e7936482243c.jpg",
-     "src": "web/e7936482243c.jpg",
+     "thumb": "thumbs/7636e799de84.jpg",
+     "src": "web/7636e799de84.jpg",
      "w": 800,
      "h": 800,
      "name": "05.jpg"
