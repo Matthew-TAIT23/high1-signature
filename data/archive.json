@@ -45,7 +45,7 @@
    "name": "keyvisual.jpg"
   }
  },
- "updated": "2026-12-14 19:27",
+ "updated": "2026-12-15 16:37",
  "works": [
   {
    "id": "w-1",
@@ -71,8 +71,8 @@
      "label": "두 개의 세계",
      "text": "하늘의 세계와 땅의 세계, 서로 닿을 수 없는 두 공간에서 인물들은 각자의 삶을 살아간다.",
      "img": {
-      "thumb": "thumbs/c92cfc53e136.jpg",
-      "src": "web/c92cfc53e136.jpg",
+      "thumb": "thumbs/68b163a9a9ed.jpg",
+      "src": "web/68b163a9a9ed.jpg",
       "w": 666,
       "h": 372,
       "name": "01.jpg"
@@ -83,8 +83,8 @@
      "label": "경계를 넘은 만남",
      "text": "하늘을 사랑하는 소년 스카이는 일상 속에서 새로운 세계를 꿈꾸는 세레나와 우연히 만나게 된다.",
      "img": {
-      "thumb": "thumbs/0d6b824fb92a.jpg",
-      "src": "web/0d6b824fb92a.jpg",
+      "thumb": "thumbs/54e264060c43.jpg",
+      "src": "web/54e264060c43.jpg",
       "w": 666,
       "h": 372,
       "name": "02.jpg"
@@ -95,8 +95,8 @@
      "label": "더 넓은 세상",
      "text": "스카이와 세레나의 모험이 시작되고, 두 사람은 서로의 이야기를 알게 된다.",
      "img": {
-      "thumb": "thumbs/95c3b5ebc8d2.jpg",
-      "src": "web/95c3b5ebc8d2.jpg",
+      "thumb": "thumbs/9613dfbdc212.jpg",
+      "src": "web/9613dfbdc212.jpg",
       "w": 675,
       "h": 372,
       "name": "03.jpg"
@@ -107,8 +107,8 @@
      "label": "새로운 세계",
      "text": "세레나는 낯선 땅의 세계에 설렘을 느끼고, 스카이와 함께하며 두 사람의 감정은 점점 깊어진다.",
      "img": {
-      "thumb": "thumbs/9e528b2c8529.jpg",
-      "src": "web/9e528b2c8529.jpg",
+      "thumb": "thumbs/dc0a3da02d22.jpg",
+      "src": "web/dc0a3da02d22.jpg",
       "w": 654,
       "h": 372,
       "name": "04.jpg"
@@ -119,8 +119,8 @@
      "label": "이어지는 이야기",
      "text": "이별의 순간이 찾아온다. 함께할 수는 없지만, 서로를 향한 마음과 약속은 남는다.",
      "img": {
-      "thumb": "thumbs/1d4747e335b7.jpg",
-      "src": "web/1d4747e335b7.jpg",
+      "thumb": "thumbs/8785c2c7ad9b.jpg",
+      "src": "web/8785c2c7ad9b.jpg",
       "w": 675,
       "h": 372,
       "name": "05.jpg"
@@ -128,19 +128,19 @@
     }
    ],
    "cover": {
-    "thumb": "thumbs/dc22eec37613.jpg",
-    "src": "web/dc22eec37613.jpg",
+    "thumb": "thumbs/e65586715be7.jpg",
+    "src": "web/e65586715be7.jpg",
     "w": 800,
     "h": 411,
     "name": "thumb.jpg"
    },
    "video": {
     "type": "file",
-    "src": "works/1_serena/video.mp4"
+    "src": "works/1_세레나의 모험/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/d2df6547a7a2.jpg",
-    "src": "web/d2df6547a7a2.jpg",
+    "thumb": "thumbs/6d545bceab75.jpg",
+    "src": "web/6d545bceab75.jpg",
     "w": 800,
     "h": 600,
     "name": "info.jpg"
@@ -148,15 +148,36 @@
    "photos": [],
    "cards": [
     {
-     "thumb": "thumbs/2ec283db1fa0.jpg",
-     "src": "web/2ec283db1fa0.jpg",
+     "thumb": "thumbs/8382efeb38de.jpg",
+     "src": "web/8382efeb38de.jpg",
      "w": 800,
      "h": 800,
      "name": "01.jpg"
     },
     {
-     "thumb": "thumbs/7f4602777414.jpg",
-     "src": "web/7f4602777414.jpg",
+     "thumb": "thumbs/d3465af6cffb.jpg",
+     "src": "web/d3465af6cffb.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "02.jpg"
+    },
+    {
+     "thumb": "thumbs/862bf7659d7c.jpg",
+     "src": "web/862bf7659d7c.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "03.jpg"
+    },
+    {
+     "thumb": "thumbs/b2e4dfc70123.jpg",
+     "src": "web/b2e4dfc70123.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "04.jpg"
+    },
+    {
+     "thumb": "thumbs/74f1528f7144.jpg",
+     "src": "web/74f1528f7144.jpg",
      "w": 800,
      "h": 800,
      "name": "05.jpg"
@@ -265,6 +286,34 @@
      "w": 800,
      "h": 800,
      "name": "01.jpg"
+    },
+    {
+     "thumb": "thumbs/c1ef24811ddb.jpg",
+     "src": "web/c1ef24811ddb.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "02.jpg"
+    },
+    {
+     "thumb": "thumbs/403c93bfd878.jpg",
+     "src": "web/403c93bfd878.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "03.jpg"
+    },
+    {
+     "thumb": "thumbs/6213a0abdf42.jpg",
+     "src": "web/6213a0abdf42.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "04.jpg"
+    },
+    {
+     "thumb": "thumbs/67f211befb22.jpg",
+     "src": "web/67f211befb22.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "05.jpg"
     }
    ]
   },
@@ -288,42 +337,70 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/8f80a04c2301.jpg",
-    "src": "web/8f80a04c2301.jpg",
+    "thumb": "thumbs/04d27486f9a6.jpg",
+    "src": "web/04d27486f9a6.jpg",
     "w": 800,
     "h": 600,
     "name": "thumb.jpg"
    },
    "video": {
     "type": "file",
-    "src": "works/3_joseon/video.mp4"
+    "src": "works/3_조선의 비트/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/54bd8ff3c430.jpg",
-    "src": "web/54bd8ff3c430.jpg",
+    "thumb": "thumbs/0c2a758fd970.jpg",
+    "src": "web/0c2a758fd970.jpg",
     "w": 800,
     "h": 600,
     "name": "info.jpg"
    },
    "photos": [
     {
-     "thumb": "thumbs/5d9d2054e5d7.jpg",
-     "src": "web/5d9d2054e5d7.jpg",
+     "thumb": "thumbs/aa3b3d912c0b.jpg",
+     "src": "web/aa3b3d912c0b.jpg",
      "w": 800,
      "h": 587,
-     "name": "photo_01.jpg",
+     "name": "현장_01.jpg",
      "kind": "show",
      "work": "w-3",
-     "original": "works/3_joseon/photos/photo_01.jpg"
+     "original": "works/3_조선의 비트/photos/현장_01.jpg"
     }
    ],
    "cards": [
     {
-     "thumb": "thumbs/c3755376b403.jpg",
-     "src": "web/c3755376b403.jpg",
+     "thumb": "thumbs/2fccc06eef22.jpg",
+     "src": "web/2fccc06eef22.jpg",
      "w": 800,
      "h": 800,
      "name": "01.jpg"
+    },
+    {
+     "thumb": "thumbs/0a9e5ba544c9.jpg",
+     "src": "web/0a9e5ba544c9.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "02.jpg"
+    },
+    {
+     "thumb": "thumbs/1f3f08a3af6f.jpg",
+     "src": "web/1f3f08a3af6f.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "03.jpg"
+    },
+    {
+     "thumb": "thumbs/917306834d47.jpg",
+     "src": "web/917306834d47.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "04.jpg"
+    },
+    {
+     "thumb": "thumbs/21672baa9514.jpg",
+     "src": "web/21672baa9514.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "05.jpg"
     }
    ]
   },
@@ -343,19 +420,19 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/8a6f18050519.jpg",
-    "src": "web/8a6f18050519.jpg",
+    "thumb": "thumbs/712785bbab4b.jpg",
+    "src": "web/712785bbab4b.jpg",
     "w": 800,
     "h": 411,
     "name": "thumb.jpg"
    },
    "video": {
     "type": "file",
-    "src": "works/4_cyber/video.mp4"
+    "src": "works/4_사이버 비트/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/6e1de364fd8d.jpg",
-    "src": "web/6e1de364fd8d.jpg",
+    "thumb": "thumbs/60c8e9b8ef31.jpg",
+    "src": "web/60c8e9b8ef31.jpg",
     "w": 800,
     "h": 600,
     "name": "info.jpg"
@@ -363,15 +440,36 @@
    "photos": [],
    "cards": [
     {
-     "thumb": "thumbs/1e7f0cdeaa88.jpg",
-     "src": "web/1e7f0cdeaa88.jpg",
+     "thumb": "thumbs/7593f3745698.jpg",
+     "src": "web/7593f3745698.jpg",
      "w": 800,
      "h": 800,
      "name": "01.jpg"
     },
     {
-     "thumb": "thumbs/7636e799de84.jpg",
-     "src": "web/7636e799de84.jpg",
+     "thumb": "thumbs/bc81bace4111.jpg",
+     "src": "web/bc81bace4111.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "02.jpg"
+    },
+    {
+     "thumb": "thumbs/56e62ede4965.jpg",
+     "src": "web/56e62ede4965.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "03.jpg"
+    },
+    {
+     "thumb": "thumbs/a19c71a4006f.jpg",
+     "src": "web/a19c71a4006f.jpg",
+     "w": 800,
+     "h": 800,
+     "name": "04.jpg"
+    },
+    {
+     "thumb": "thumbs/e7936482243c.jpg",
+     "src": "web/e7936482243c.jpg",
      "w": 800,
      "h": 800,
      "name": "05.jpg"
@@ -379,39 +477,262 @@
    ]
   }
  ],
- "phototime": [],
- "making": {
-  "title": "Behind the Scenes",
-  "desc": "2026 시그니처 미디어 공연이 무대에 오르기까지의 과정을 담았습니다.",
-  "chapters": [
-   {
-    "t": 0,
-    "label": "연습"
-   },
-   {
-    "t": 3,
-    "label": "무대 셋업"
-   },
-   {
-    "t": 6,
-    "label": "포털 문 소품 제작"
-   },
-   {
-    "t": 9,
-    "label": "리허설"
-   }
-  ],
-  "cover": {
-   "thumb": "thumbs/9ff908d064cd.jpg",
-   "src": "web/9ff908d064cd.jpg",
+ "photos": [
+  {
+   "thumb": "thumbs/fa3fe6de567d.jpg",
+   "src": "web/fa3fe6de567d.jpg",
    "w": 800,
-   "h": 500,
-   "name": "poster.jpg"
+   "h": 600,
+   "name": "01.jpg",
+   "kind": "show",
+   "original": "photos/01.jpg"
   },
-  "video": {
-   "type": "file",
-   "src": "making/video.mp4"
+  {
+   "thumb": "thumbs/ca59df43fdb3.jpg",
+   "src": "web/ca59df43fdb3.jpg",
+   "w": 800,
+   "h": 600,
+   "name": "02.jpg",
+   "kind": "show",
+   "original": "photos/02.jpg"
+  },
+  {
+   "thumb": "thumbs/ddbfa71b8812.jpg",
+   "src": "web/ddbfa71b8812.jpg",
+   "w": 800,
+   "h": 600,
+   "name": "03.jpg",
+   "kind": "show",
+   "original": "photos/03.jpg"
+  },
+  {
+   "thumb": "thumbs/83343cef2e53.jpg",
+   "src": "web/83343cef2e53.jpg",
+   "w": 800,
+   "h": 369,
+   "name": "04.jpg",
+   "kind": "show",
+   "original": "photos/04.jpg"
+  },
+  {
+   "thumb": "thumbs/e15905a6dd1a.jpg",
+   "src": "web/e15905a6dd1a.jpg",
+   "w": 600,
+   "h": 800,
+   "name": "05.jpg",
+   "kind": "show",
+   "original": "photos/05.jpg"
+  },
+  {
+   "thumb": "thumbs/35a4c27b02be.jpg",
+   "src": "web/35a4c27b02be.jpg",
+   "w": 800,
+   "h": 600,
+   "name": "06.jpg",
+   "kind": "show",
+   "original": "photos/06.jpg"
+  },
+  {
+   "thumb": "thumbs/7b68836471ea.jpg",
+   "src": "web/7b68836471ea.jpg",
+   "w": 638,
+   "h": 479,
+   "name": "07.jpg",
+   "kind": "show",
+   "original": "photos/07.jpg"
+  },
+  {
+   "thumb": "thumbs/6c9657eeb21a.jpg",
+   "src": "web/6c9657eeb21a.jpg",
+   "w": 638,
+   "h": 480,
+   "name": "08.jpg",
+   "kind": "show",
+   "original": "photos/08.jpg"
+  },
+  {
+   "thumb": "thumbs/b5e79fa49fbf.jpg",
+   "src": "web/b5e79fa49fbf.jpg",
+   "w": 479,
+   "h": 639,
+   "name": "09.jpg",
+   "kind": "show",
+   "original": "photos/09.jpg"
+  },
+  {
+   "thumb": "thumbs/f0b6f2790bf5.jpg",
+   "src": "web/f0b6f2790bf5.jpg",
+   "w": 479,
+   "h": 639,
+   "name": "10.jpg",
+   "kind": "show",
+   "original": "photos/10.jpg"
+  },
+  {
+   "thumb": "thumbs/d036ed12d39e.jpg",
+   "src": "web/d036ed12d39e.jpg",
+   "w": 479,
+   "h": 639,
+   "name": "11.jpg",
+   "kind": "show",
+   "original": "photos/11.jpg"
+  },
+  {
+   "thumb": "thumbs/21d6d161be2f.jpg",
+   "src": "web/21d6d161be2f.jpg",
+   "w": 639,
+   "h": 479,
+   "name": "12.jpg",
+   "kind": "show",
+   "original": "photos/12.jpg"
+  },
+  {
+   "thumb": "thumbs/1c0d5440ed04.jpg",
+   "src": "web/1c0d5440ed04.jpg",
+   "w": 639,
+   "h": 479,
+   "name": "13.jpg",
+   "kind": "show",
+   "original": "photos/13.jpg"
+  },
+  {
+   "thumb": "thumbs/a34e72ccf46d.jpg",
+   "src": "web/a34e72ccf46d.jpg",
+   "w": 478,
+   "h": 638,
+   "name": "14.jpg",
+   "kind": "show",
+   "original": "photos/14.jpg"
+  },
+  {
+   "thumb": "thumbs/27485bb930f2.jpg",
+   "src": "web/27485bb930f2.jpg",
+   "w": 478,
+   "h": 639,
+   "name": "15.jpg",
+   "kind": "show",
+   "original": "photos/15.jpg"
+  },
+  {
+   "thumb": "thumbs/b97d03e95172.jpg",
+   "src": "web/b97d03e95172.jpg",
+   "w": 637,
+   "h": 479,
+   "name": "16.jpg",
+   "kind": "show",
+   "original": "photos/16.jpg"
+  },
+  {
+   "thumb": "thumbs/579a88f162d9.jpg",
+   "src": "web/579a88f162d9.jpg",
+   "w": 636,
+   "h": 478,
+   "name": "17.jpg",
+   "kind": "show",
+   "original": "photos/17.jpg"
+  },
+  {
+   "thumb": "thumbs/a76407bc526e.jpg",
+   "src": "web/a76407bc526e.jpg",
+   "w": 637,
+   "h": 477,
+   "name": "18.jpg",
+   "kind": "show",
+   "original": "photos/18.jpg"
+  },
+  {
+   "thumb": "thumbs/1ea746f57bd3.jpg",
+   "src": "web/1ea746f57bd3.jpg",
+   "w": 638,
+   "h": 476,
+   "name": "19.jpg",
+   "kind": "show",
+   "original": "photos/19.jpg"
+  },
+  {
+   "thumb": "thumbs/21485929eeb7.jpg",
+   "src": "web/21485929eeb7.jpg",
+   "w": 639,
+   "h": 479,
+   "name": "20.jpg",
+   "kind": "show",
+   "original": "photos/20.jpg"
+  },
+  {
+   "thumb": "thumbs/a0e4575f444a.jpg",
+   "src": "web/a0e4575f444a.jpg",
+   "w": 639,
+   "h": 479,
+   "name": "21.jpg",
+   "kind": "show",
+   "original": "photos/21.jpg"
+  },
+  {
+   "thumb": "thumbs/fb15943c9b0a.jpg",
+   "src": "web/fb15943c9b0a.jpg",
+   "w": 478,
+   "h": 638,
+   "name": "22.jpg",
+   "kind": "show",
+   "original": "photos/22.jpg"
+  },
+  {
+   "thumb": "thumbs/e896d389063e.jpg",
+   "src": "web/e896d389063e.jpg",
+   "w": 600,
+   "h": 800,
+   "name": "23.jpg",
+   "kind": "show",
+   "original": "photos/23.jpg"
+  },
+  {
+   "thumb": "thumbs/4d8965b992a6.jpg",
+   "src": "web/4d8965b992a6.jpg",
+   "w": 601,
+   "h": 800,
+   "name": "24.jpg",
+   "kind": "show",
+   "original": "photos/24.jpg"
   }
- },
- "sample": true
+ ],
+ "phototime": [],
+ "promos": [],
+ "makings": [
+  {
+   "title": "메이킹 필름",
+   "season": "2026 하반기",
+   "desc": "",
+   "chapters": [],
+   "cover": {
+    "thumb": "thumbs/c67a756679fc.jpg",
+    "src": "web/c67a756679fc.jpg",
+    "w": 800,
+    "h": 450,
+    "name": "poster.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "making/1_2026 하반기/video.mp4"
+   },
+   "overlay": false
+  },
+  {
+   "title": "메이킹 필름",
+   "season": "2026 상반기",
+   "desc": "",
+   "chapters": [],
+   "cover": {
+    "thumb": "thumbs/9c004acb086d.jpg",
+    "src": "web/9c004acb086d.jpg",
+    "w": 800,
+    "h": 450,
+    "name": "poster.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "making/2_2026 상반기/video.mp4"
+   },
+   "overlay": false
+  }
+ ]
 }
