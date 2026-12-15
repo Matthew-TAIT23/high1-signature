@@ -45,7 +45,7 @@
    "name": "keyvisual.jpg"
   }
  },
- "updated": "2026-12-15 17:02",
+ "updated": "2026-12-15 17:11",
  "works": [
   {
    "id": "w-1",
@@ -128,11 +128,11 @@
     }
    ],
    "cover": {
-    "thumb": "thumbs/e65586715be7.jpg",
-    "src": "web/e65586715be7.jpg",
-    "w": 800,
-    "h": 411,
-    "name": "thumb.jpg"
+    "thumb": "thumbs/c050fdcb7ab7.jpg",
+    "src": "web/c050fdcb7ab7.jpg",
+    "w": 600,
+    "h": 800,
+    "name": "poster.jpg"
    },
    "video": {
     "type": "file",
@@ -261,11 +261,11 @@
     }
    ],
    "cover": {
-    "thumb": "thumbs/ba9887301b8c.jpg",
-    "src": "web/ba9887301b8c.jpg",
-    "w": 800,
-    "h": 411,
-    "name": "thumb.jpg"
+    "thumb": "thumbs/3024104a8e7c.jpg",
+    "src": "web/3024104a8e7c.jpg",
+    "w": 600,
+    "h": 800,
+    "name": "poster.jpg"
    },
    "video": {
     "type": "file",
@@ -337,11 +337,11 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/04d27486f9a6.jpg",
-    "src": "web/04d27486f9a6.jpg",
-    "w": 800,
-    "h": 600,
-    "name": "thumb.jpg"
+    "thumb": "thumbs/d1064549425d.jpg",
+    "src": "web/d1064549425d.jpg",
+    "w": 600,
+    "h": 800,
+    "name": "poster.jpg"
    },
    "video": {
     "type": "file",
@@ -420,11 +420,11 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/712785bbab4b.jpg",
-    "src": "web/712785bbab4b.jpg",
-    "w": 800,
-    "h": 411,
-    "name": "thumb.jpg"
+    "thumb": "thumbs/448f3743e3bd.jpg",
+    "src": "web/448f3743e3bd.jpg",
+    "w": 600,
+    "h": 800,
+    "name": "poster.jpg"
    },
    "video": {
     "type": "file",
