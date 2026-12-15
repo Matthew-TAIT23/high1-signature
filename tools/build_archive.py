@@ -13,7 +13,9 @@
       photos/                시즌 공연 현장 사진
       cardnews/              카드뉴스 (01.jpg, 02.jpg … 순서대로)
   phototime/                 포토타임 사진
-  making/                    메이킹 필름 (info.txt, poster.jpg, video.mp4 또는 유튜브 주소)
+  promo/1_대표 영상/          공연 홍보영상 1편 = 폴더 1개 (info.txt 의 제목·영상, thumb.jpg, video.mp4)
+  making/1_2026 하반기/      메이킹 필름 1편 = 폴더 1개 (info.txt 의 제목·시즌·설명, poster.jpg, video.mp4)
+                             making/ 바로 아래에 파일을 두면 예전처럼 1편으로 읽음
 
 실행
   python3 tools/build_archive.py                  # 사이트 폴더 안에서
@@ -176,16 +178,34 @@ def build_works():
     return works
 
 
-def build_making():
-    folder = ROOT / "making"
-    if not folder.exists():
-        return None
+def subfolders(base: Path):
+    if not base.exists():
+        return []
+    return [f for f in sorted(base.iterdir(), key=natural) if f.is_dir() and not f.name.startswith((".", "@", "#"))]
+
+
+def strip_no(name: str) -> str:
+    m = re.match(r"^\d+[_ .-]+(.+)$", name)
+    return m.group(1) if m else name
+
+
+def film(folder: Path, default_title: str):
     info = read_kv(folder / "info.txt")
     v = video_of(folder, info)
     if not v:
         return None
-    return {"title": info.get("제목", "메이킹 필름"), "desc": info.get("설명", ""),
-            "chapters": info["장면"], "cover": cover_of(folder, v), "video": v}
+    return {"title": info.get("제목") or default_title, "season": info.get("시즌", ""),
+            "desc": info.get("설명", ""), "chapters": info["장면"], "cover": cover_of(folder, v), "video": v}
+
+
+def build_films(name: str, default_title: str):
+    """promo/, making/ : 하위 폴더마다 영상 1편. 하위 폴더가 없으면 폴더 자체를 1편으로 읽음."""
+    base = ROOT / name
+    subs = subfolders(base)
+    items = [film(f, strip_no(f.name)) for f in subs] if subs else ([film(base, default_title)] if base.exists() else [])
+    items = [x for x in items if x]
+    print(f"  {name}: 영상 {len(items)}편")
+    return items
 
 
 def main():
@@ -208,7 +228,9 @@ def main():
             "keyvisual": image(kv, keep_original=False) if kv.exists() else None,
         },
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "works": works, "phototime": phototime, "making": build_making(),
+        "works": works, "phototime": phototime,
+        "promos": build_films("promo", "공연 홍보영상"),
+        "makings": build_films("making", "메이킹 필름"),
     }
     (ROOT / "data").mkdir(exist_ok=True)
     tmp = ROOT / "data" / "archive.json.tmp"
