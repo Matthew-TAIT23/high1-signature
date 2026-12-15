@@ -128,12 +128,15 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .mcard:hover img{transform:scale(1.03)}
 .mcard .t{position:absolute;left:48px;right:48px;bottom:64px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .mcard .play{width:60px;height:60px}
+.mcard .play.mid{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;transition:transform .3s}
+.mcard:hover .play.mid{transform:translate(-50%,-50%) scale(1.08)}
+.mcard.bare{aspect-ratio:16/9}.mcard.bare::after{background:none}
 .mcard b{font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.045em}
 .mcard small{font-size:16px;font-weight:600;color:rgba(255,255,255,.85)}
 .mcard.soon{cursor:default}.mcard.soon img{filter:grayscale(.6) brightness(.7)}
 .mcard .ready{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:14px;font-weight:700}
 .mcard.soon:hover img{transform:none}
-@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}.mgrid.one .mcard{aspect-ratio:4/3}.mcard .t{left:24px;right:24px;bottom:28px}.mcard b{font-size:24px}}
+@media(max-width:760px){.mcard .play.mid{width:56px;height:56px}.mgrid{grid-template-columns:minmax(0,1fr)}.mgrid.one .mcard{aspect-ratio:4/3}.mcard .t{left:24px;right:24px;bottom:28px}.mcard b{font-size:24px}}
 
 /* card news */
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -238,7 +241,7 @@ fetch('data/archive.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;r
   route();
 }).catch(e=>{app.innerHTML=`<p class="wrap empty">data/archive.json 을 읽지 못했습니다 (${esc(e)}). 서버에서 tools/build_archive.py 를 먼저 실행해 주세요.</p>`});
 
-const showPhotos=()=>A.works.flatMap(w=>w.photos.map(p=>({...p,label:w.title})));
+const showPhotos=()=>[...(A.photos||[]).map(p=>({...p,label:'현장 사진'})),...A.works.flatMap(w=>w.photos.map(p=>({...p,label:w.title})))];
 const ptPhotos=()=>(A.phototime||[]).map(p=>({...p,label:'포토타임'}));
 const pdate=t=>{const m=String(t).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null};
 const pperiod=p=>{const [a,b]=String(p||'').split(/~|–/);return [pdate(a),pdate(b)]};
@@ -262,10 +265,11 @@ function home(){
   const skey=t=>{const m=String(t).match(/\d{4}/);return m?(+m[0])*10+(/하반기|하반/.test(t)?2:1):0};
   const seasons=[...new Set(ws.map(w=>w.season).filter(Boolean))].sort((a,b)=>skey(b)-skey(a));
   const loose=A.makings.filter(m=>!m.season);
-  const MK=seasons.length?seasons.map((se,i)=>{const f=A.makings.find(m=>m.season===se)||(i===0?loose[0]:null);
+  const MK0=seasons.length?seasons.map((se,i)=>{const f=A.makings.find(m=>m.season===se)||(i===0?loose[0]:null);
       const sw=ws.filter(w=>w.season===se),alt=sw.flatMap(w=>(w.scenes||[]).filter(x=>x.img).map(x=>x.img))[0]||(sw[0]&&sw[0].cover);
-      return {season:se,film:f&&f.video?f:null,cover:(f&&f.cover)||alt,sub:sw.map(w=>w.title).join(' · ')}})
-    :A.makings.map(m=>({season:m.title,film:m,cover:m.cover,sub:m.desc}));
+      return {season:se,film:f&&f.video?f:null,cover:(f&&f.cover)||alt,sub:sw.map(w=>w.title).join(' · '),bare:!!(f&&f.video&&f.overlay===false)}})
+    :A.makings.map(m=>({season:m.title,film:m,cover:m.cover,sub:m.desc,bare:m.overlay===false}));
+  const MK=MK0;
 
   const cards=ws.filter(w=>w.cards.length);
   app.innerHTML=`
@@ -297,9 +301,9 @@ function home(){
 
   ${MK.length?`<section class="sec" id="making"><div class="wrap">
     ${head('BEHIND THE SCENES','dark','메이킹 필름','연습실에서 리허설까지, 한 편의 무대가 완성되는 시간을 기록했습니다')}
-    <div class="body mgrid${MK.length===1?' one':''}">${MK.map((m,i)=>`<button class="mcard${m.film?'':' soon'}" type="button" data-i="${i}" ${m.film?'':'aria-disabled="true"'}>
+    <div class="body mgrid${MK.length===1?' one':''}">${MK.map((m,i)=>`<button class="mcard${m.film?'':' soon'}${m.bare?' bare':''}" type="button" data-i="${i}" ${m.film?'':'aria-disabled="true"'}>
       ${m.cover?`<img loading="lazy" src="${url(m.cover.src)}" alt="">`:''}
-      <span class="t">${m.film?'<span class="play"></span>':'<span class="ready">영상 준비 중</span>'}<b>${esc(m.season)}</b>${m.sub?`<small>${esc(m.sub)}</small>`:''}</span></button>`).join('')}</div>
+      ${m.bare?'<span class="play mid"></span>':`<span class="t">${m.film?'<span class="play"></span>':'<span class="ready">영상 준비 중</span>'}<b>${esc(m.season)}</b>${m.sub?`<small>${esc(m.sub)}</small>`:''}</span>`}</button>`).join('')}</div>
   </div></section>`:'<span id="making"></span>'}
 
   ${cards.length?`<section class="sec" id="cards"><div class="wrap">

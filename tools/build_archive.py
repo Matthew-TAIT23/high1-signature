@@ -12,6 +12,7 @@
       video.mp4              (선택) 영상 파일. 유튜브라면 info.txt 의 '영상:' 에 주소
       photos/                시즌 공연 현장 사진
       cardnews/              카드뉴스 (01.jpg, 02.jpg … 순서대로)
+  photos/                    작품을 나누지 않은 공연 현장 사진 (사이트의 '현장 사진')
   phototime/                 포토타임 사진
   promo/1_대표 영상/          공연 홍보영상 1편 = 폴더 1개 (info.txt 의 제목·영상, thumb.jpg, video.mp4)
   making/1_2026 하반기/      메이킹 필름 1편 = 폴더 1개 (info.txt 의 제목·시즌·설명, poster.jpg, video.mp4)
@@ -36,7 +37,7 @@ ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().paren
 IMG = {".jpg", ".jpeg", ".png", ".webp"}
 VID = {".mp4", ".webm"}
 THUMB, LARGE = 800, 2400
-KEYS = ("제목", "시즌", "소개", "영상", "장소", "설명", "장면", "기간", "시간", "러닝타임", "사이트명", "키비주얼", "공연장",
+KEYS = ("제목", "시즌", "표지글", "소개", "영상", "장소", "설명", "장면", "기간", "시간", "러닝타임", "사이트명", "키비주얼", "공연장",
         "주소", "공연시간", "이메일", "전화", "지도검색어", "원본받기",
         "상세위치", "운영기간", "관람료", "문의부서", "인스타그램", "유튜브", "페이스북", "블로그", "홈페이지")
 
@@ -195,7 +196,8 @@ def film(folder: Path, default_title: str):
     if not v:
         return None
     return {"title": info.get("제목") or default_title, "season": info.get("시즌", ""),
-            "desc": info.get("설명", ""), "chapters": info["장면"], "cover": cover_of(folder, v), "video": v}
+            "desc": info.get("설명", ""), "chapters": info["장면"], "cover": cover_of(folder, v), "video": v,
+            "overlay": info.get("표지글", "") != "숨김"}
 
 
 def build_films(name: str, default_title: str):
@@ -214,6 +216,7 @@ def main():
     kv = ROOT / s.get("키비주얼", "keyvisual.jpg")
     works = build_works()
     phototime = [image(p, kind="phototime") for p in files(ROOT / "phototime", IMG)]
+    photos = [image(p, kind="show") for p in files(ROOT / "photos", IMG)]
     out = {
         "site": {
             "name": s.get("사이트명", "하이원 시그니처 미디어 공연"), "season": s.get("시즌", ""),
@@ -228,7 +231,7 @@ def main():
             "keyvisual": image(kv, keep_original=False) if kv.exists() else None,
         },
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "works": works, "phototime": phototime,
+        "works": works, "photos": photos, "phototime": phototime,
         "promos": build_films("promo", "공연 홍보영상"),
         "makings": build_films("making", "메이킹 필름"),
     }
@@ -236,7 +239,7 @@ def main():
     tmp = ROOT / "data" / "archive.json.tmp"
     tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     tmp.replace(ROOT / "data" / "archive.json")
-    print(f"완료: 작품 {len(works)}편, 공연 사진 {sum(len(w['photos']) for w in works)}장, "
+    print(f"완료: 작품 {len(works)}편, 공연 사진 {len(photos) + sum(len(w['photos']) for w in works)}장, "
           f"포토타임 {len(phototime)}장, 카드뉴스 {sum(1 for w in works if w['cards'])}종")
 
 

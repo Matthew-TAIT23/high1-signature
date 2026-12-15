@@ -28,6 +28,7 @@ signature/
 │   ├─ 2_FRIENDS/
 │   ├─ 3_조선의 비트/
 │   └─ 4_사이버 비트/
+├─ photos/                   ★ 공연 현장 사진 (작품 구분 없이, 파일 이름 순서대로)
 ├─ phototime/                ★ 포토타임 사진
 ├─ promo/                    ★ 공연 홍보영상 (영상 1편 = 폴더 1개, 앞 숫자 = 표시 순서)
 │   ├─ 1_대표 영상/            info.txt (제목, 영상), thumb.jpg, video.mp4
