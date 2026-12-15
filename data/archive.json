@@ -45,7 +45,7 @@
    "name": "keyvisual.jpg"
   }
  },
- "updated": "2026-12-15 16:37",
+ "updated": "2026-12-15 17:02",
  "works": [
   {
    "id": "w-1",
@@ -696,7 +696,68 @@
   }
  ],
  "phototime": [],
- "promos": [],
+ "promos": [
+  {
+   "title": "공연 홍보영상",
+   "season": "2026 하반기",
+   "desc": "",
+   "chapters": [],
+   "cover": {
+    "thumb": "thumbs/269a010472d1.jpg",
+    "src": "web/269a010472d1.jpg",
+    "w": 800,
+    "h": 450,
+    "name": "poster.jpg"
+   },
+   "video": null,
+   "overlay": false
+  },
+  {
+   "title": "공연 홍보영상",
+   "season": "2026 하반기",
+   "desc": "",
+   "chapters": [],
+   "cover": {
+    "thumb": "thumbs/8bd4192b30ac.jpg",
+    "src": "web/8bd4192b30ac.jpg",
+    "w": 800,
+    "h": 450,
+    "name": "poster.jpg"
+   },
+   "video": null,
+   "overlay": false
+  },
+  {
+   "title": "공연 홍보영상",
+   "season": "2026 상반기",
+   "desc": "",
+   "chapters": [],
+   "cover": {
+    "thumb": "thumbs/cd9047621f43.jpg",
+    "src": "web/cd9047621f43.jpg",
+    "w": 800,
+    "h": 450,
+    "name": "poster.jpg"
+   },
+   "video": null,
+   "overlay": false
+  },
+  {
+   "title": "공연 홍보영상",
+   "season": "2026 상반기",
+   "desc": "",
+   "chapters": [],
+   "cover": {
+    "thumb": "thumbs/064d09981256.jpg",
+    "src": "web/064d09981256.jpg",
+    "w": 800,
+    "h": 450,
+    "name": "poster.jpg"
+   },
+   "video": null,
+   "overlay": false
+  }
+ ],
  "makings": [
   {
    "title": "메이킹 필름",

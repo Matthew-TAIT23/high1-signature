@@ -190,21 +190,21 @@ def strip_no(name: str) -> str:
     return m.group(1) if m else name
 
 
-def film(folder: Path, default_title: str):
+def film(folder: Path, default_title: str, need_video=True):
     info = read_kv(folder / "info.txt")
     v = video_of(folder, info)
-    if not v:
+    if not v and (need_video or not cover_of(folder)):
         return None
     return {"title": info.get("제목") or default_title, "season": info.get("시즌", ""),
             "desc": info.get("설명", ""), "chapters": info["장면"], "cover": cover_of(folder, v), "video": v,
             "overlay": info.get("표지글", "") != "숨김"}
 
 
-def build_films(name: str, default_title: str):
+def build_films(name: str, default_title: str, need_video=True):
     """promo/, making/ : 하위 폴더마다 영상 1편. 하위 폴더가 없으면 폴더 자체를 1편으로 읽음."""
     base = ROOT / name
     subs = subfolders(base)
-    items = [film(f, strip_no(f.name)) for f in subs] if subs else ([film(base, default_title)] if base.exists() else [])
+    items = [film(f, strip_no(f.name), need_video) for f in subs] if subs else ([film(base, default_title, need_video)] if base.exists() else [])
     items = [x for x in items if x]
     print(f"  {name}: 영상 {len(items)}편")
     return items
@@ -232,7 +232,7 @@ def main():
         },
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "works": works, "photos": photos, "phototime": phototime,
-        "promos": build_films("promo", "공연 홍보영상"),
+        "promos": build_films("promo", "공연 홍보영상", need_video=False),
         "makings": build_films("making", "메이킹 필름"),
     }
     (ROOT / "data").mkdir(exist_ok=True)

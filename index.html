@@ -110,6 +110,8 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .scount b{color:#fff}
 .slide{flex:0 0 78%;scroll-snap-align:start;position:relative;display:block;aspect-ratio:16/9;padding:0;border:0;border-radius:var(--r-lg);overflow:hidden;background:#0B0A1A;color:#fff;text-align:left}
 .slide.only{flex-basis:100%}
+.slide.bare::after{background:none}.slide.novid{cursor:grab}
+.slide .play.mid{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:80px;height:80px}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slide::after,.mcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,7,20,.78),rgba(8,7,20,0) 58%)}
 .slide .t{position:absolute;left:48px;right:48px;bottom:56px;z-index:1;display:flex;align-items:center;gap:18px}
@@ -293,9 +295,9 @@ function home(){
 
   ${A.promos.length?`<section class="band" id="promo">
     <div class="wrap">${head('PROMOTION FILM','','공연 홍보영상','미디어와 음악, 무용이 어우러진 무대를 영상으로 먼저 만나보세요')}</div>
-    <div class="track" id="track">${A.promos.map((v,i)=>`<button class="slide${A.promos.length===1?' only':''}" type="button" data-i="${i}">
+    <div class="track" id="track">${A.promos.map((v,i)=>`<button class="slide${A.promos.length===1?' only':''}${v.overlay===false?' bare':''}${v.video?'':' novid'}" type="button" data-i="${i}">
       ${coverImg(v.cover,v.video)?`<img loading="lazy" src="${coverImg(v.cover,v.video)}" alt="">`:''}
-      <span class="t"><span class="play"></span><span><small>${i===0?'대표 영상':'공연 홍보영상'}</small><b>${esc(v.title)}</b></span></span></button>`).join('')}</div>
+      ${v.overlay===false?(v.video?'<span class="play mid"></span>':''):`<span class="t">${v.video?'<span class="play"></span>':''}<span><small>${i===0?'대표 영상':'공연 홍보영상'}</small><b>${esc(v.title)}</b></span></span>`}</button>`).join('')}</div>
     ${A.promos.length>1?`<div class="wrap sbar-wrap"><div class="sbar" id="sbar" role="scrollbar" aria-label="홍보영상 슬라이드 위치" aria-controls="track" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span class="scount" id="scount"><b>01</b> / ${String(A.promos.length).padStart(2,'0')}</span></div>`:''}
   </section>`:'<span id="promo"></span>'}
 
