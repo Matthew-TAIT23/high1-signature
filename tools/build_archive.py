@@ -37,7 +37,7 @@ ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().paren
 IMG = {".jpg", ".jpeg", ".png", ".webp"}
 VID = {".mp4", ".webm"}
 THUMB, LARGE = 800, 2400
-KEYS = ("제목", "시즌", "표지글", "소개", "영상", "장소", "설명", "장면", "기간", "시간", "러닝타임", "사이트명", "키비주얼", "공연장",
+KEYS = ("제목", "시즌", "날짜", "길이", "작품", "구분", "표지글", "소개", "영상", "장소", "설명", "장면", "기간", "시간", "러닝타임", "사이트명", "키비주얼", "공연장",
         "주소", "공연시간", "이메일", "전화", "지도검색어", "원본받기",
         "상세위치", "운영기간", "관람료", "문의부서", "인스타그램", "유튜브", "페이스북", "블로그", "홈페이지")
 
@@ -117,6 +117,52 @@ def video_of(folder: Path, info: dict):
     return {"type": "file", "src": rel(v[0])} if v else None
 
 
+def mp4_length(path: Path) -> str:
+    """mp4 파일 안의 길이 정보(mvhd)를 읽어 '05:12' 형태로 돌려줌. 못 읽으면 빈 문자열."""
+    try:
+        size = path.stat().st_size
+        with path.open("rb") as f:
+            chunks = [f.read(4 * 1024 * 1024)]
+            if size > 4 * 1024 * 1024:
+                f.seek(max(0, size - 8 * 1024 * 1024))
+                chunks.append(f.read())
+        for data in chunks:
+            i = data.find(b"mvhd")
+            if i < 0:
+                continue
+            ver = data[i + 4]
+            if ver == 1:
+                ts = int.from_bytes(data[i + 24:i + 28], "big"); du = int.from_bytes(data[i + 28:i + 36], "big")
+            else:
+                ts = int.from_bytes(data[i + 16:i + 20], "big"); du = int.from_bytes(data[i + 20:i + 24], "big")
+            if ts:
+                sec = round(du / ts)
+                return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}" if sec >= 3600 else f"{sec // 60:02d}:{sec % 60:02d}"
+    except Exception:
+        pass
+    return ""
+
+
+def file_date(path: Path) -> str:
+    try:
+        return datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def video_meta(folder: Path, info: dict, video):
+    """날짜·길이: info.txt 에 적힌 값이 먼저, 없으면 영상 파일에서 자동으로 채움."""
+    date, length = info.get("날짜", ""), info.get("길이", "")
+    src = ROOT / video["src"] if video and video.get("type") == "file" else None
+    if src and src.exists():
+        date = date or file_date(src)
+        length = length or mp4_length(src)
+    if not date:
+        imgs = files(folder, IMG)
+        date = file_date(imgs[0]) if imgs else ""
+    return date, length
+
+
 def youtube_thumb(vid: str):
     """유튜브 썸네일을 받아 thumbs/ 에 저장. 서버에서 인터넷이 안 되면 유튜브 주소를 그대로 씀."""
     dst = ROOT / "thumbs" / f"yt_{vid}.jpg"
@@ -170,6 +216,7 @@ def build_works():
             "scenes": [dict(sc, img=(image(im, keep_original=False) if im else None))
                        for sc, im in zip(info["장면"], files(folder / "scenes", IMG) + [None] * len(info["장면"]))],
             "cover": cover_of(folder, video), "video": video,
+            "videoDate": video_meta(folder, info, video)[0], "videoLength": video_meta(folder, info, video)[1],
             "info": next((image(p, keep_original=False) for p in files(folder, IMG) if p.stem.lower() in ("info", "공연정보")), None),
             "photos": [image(p, kind="show", work=wid) for p in files(folder / "photos", IMG)],
             "cards": [image(p, keep_original=False) for p in files(folder / "cardnews", IMG)],
@@ -197,6 +244,7 @@ def film(folder: Path, default_title: str, need_video=True):
         return None
     return {"title": info.get("제목") or default_title, "season": info.get("시즌", ""),
             "desc": info.get("설명", ""), "chapters": info["장면"], "cover": cover_of(folder, v), "video": v,
+            "date": video_meta(folder, info, v)[0], "length": video_meta(folder, info, v)[1],
             "overlay": info.get("표지글", "") != "숨김"}
 
 
@@ -207,6 +255,25 @@ def build_films(name: str, default_title: str, need_video=True):
     items = [film(f, strip_no(f.name), need_video) for f in subs] if subs else ([film(base, default_title, need_video)] if base.exists() else [])
     items = [x for x in items if x]
     print(f"  {name}: 영상 {len(items)}편")
+    return items
+
+
+def build_videos():
+    """videos/ : 날짜별 공연 영상. 하위 폴더 1개 = 영상 1편.
+    info.txt — 제목, 작품(작품 이름), 구분(공연/홍보), 날짜(2026-12-18), 시간(20:00), 길이(05:12), 영상(유튜브 주소)"""
+    items = []
+    for f in subfolders(ROOT / "videos"):
+        info = read_kv(f / "info.txt")
+        v = video_of(f, info)
+        if not v:
+            continue
+        t = info["시간"][0]["time"] if info["시간"] else ""
+        items.append({"title": info.get("제목", ""), "work": info.get("작품", ""),
+                      "kind": "promo" if "홍보" in info.get("구분", "") else "show",
+                      "date": video_meta(f, info, v)[0], "time": t,
+                      "length": video_meta(f, info, v)[1], "season": info.get("시즌", ""),
+                      "cover": cover_of(f, v), "video": v})
+    print(f"  videos: 영상 {len(items)}편")
     return items
 
 
@@ -233,7 +300,7 @@ def main():
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "works": works, "photos": photos, "phototime": phototime,
         "promos": build_films("promo", "공연 홍보영상", need_video=False),
-        "makings": build_films("making", "메이킹 필름"),
+        "videos": build_videos(),
     }
     (ROOT / "data").mkdir(exist_ok=True)
     tmp = ROOT / "data" / "archive.json.tmp"
