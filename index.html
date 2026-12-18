@@ -197,7 +197,6 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .cn figure{margin:0;position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--soft)}
 .cn img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .cn:hover img{transform:scale(1.03)}
-.cn figure span{position:absolute;right:12px;bottom:12px;padding:4px 10px;border-radius:999px;background:rgba(17,17,19,.7);color:#fff;font-size:12px;font-weight:700}
 .cn b{display:block;margin-top:14px;font-size:17px;font-weight:700}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -379,7 +378,7 @@ function home(){
 
   ${cards.length?`<section class="sec" id="cards"><div class="wrap">
     ${head('CARD NEWS','','카드뉴스','작품의 이야기와 관람 포인트를 카드 한 장 한 장에 담았습니다')}
-    <div class="body cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"><span>${w.cards.length}장</span></figure><b>${esc(w.title)}</b></button>`).join('')}</div>
+    <div class="body cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"></figure><b>${esc(w.title)}</b></button>`).join('')}</div>
   </div></section>`:'<span id="cards"></span>'}
 
   <section class="info" id="info"><div class="wrap">
