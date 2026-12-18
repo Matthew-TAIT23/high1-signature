@@ -146,6 +146,7 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 
 /* 공연 영상 band */
 .band{margin-top:120px;padding:104px 0;background:var(--band);color:#fff}
+.band .head p{color:#A8A8B0}
 .vscreen{position:relative;margin-top:48px;aspect-ratio:16/9;border-radius:var(--r-lg);overflow:hidden;background:#0B0A1A}
 .vscreen>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vscreen video,.vscreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
@@ -362,7 +363,7 @@ function home(){
   </div></section>
 
   ${V.length?`<section class="band" id="videos">
-    <div class="wrap">${head('PERFORMANCE FILM','','공연 영상','')}
+    <div class="wrap">${head('PERFORMANCE FILM','','공연 영상','LED 월 위의 무대를 공연 영상과 홍보영상으로 다시 만나보세요')}
       <div class="vscreen" id="vscreen"></div>
       <p class="vtitle">영상 목록 <em id="vcount">${V.length}</em></p>
       <div class="vbar"><div class="vtabs" role="group" aria-label="영상 분류"><button type="button" data-f="all" aria-pressed="true">전체</button>${cnt('show')?'<button type="button" data-f="show" aria-pressed="false">공연 영상</button>':''}${cnt('promo')?'<button type="button" data-f="promo" aria-pressed="false">홍보 영상</button>':''}</div>

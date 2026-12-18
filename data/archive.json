@@ -45,7 +45,7 @@
    "name": "keyvisual.jpg"
   }
  },
- "updated": "2026-12-15 18:22",
+ "updated": "2026-12-18 18:35",
  "works": [
   {
    "id": "w-1",
@@ -337,10 +337,10 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/d1064549425d.jpg",
-    "src": "web/d1064549425d.jpg",
+    "thumb": "thumbs/71417a114d30.jpg",
+    "src": "web/71417a114d30.jpg",
     "w": 600,
-    "h": 800,
+    "h": 849,
     "name": "poster.jpg"
    },
    "video": {
@@ -348,10 +348,10 @@
     "src": "works/3_조선의 비트/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/0c2a758fd970.jpg",
-    "src": "web/0c2a758fd970.jpg",
+    "thumb": "thumbs/86a9480cc59c.jpg",
+    "src": "web/86a9480cc59c.jpg",
     "w": 800,
-    "h": 600,
+    "h": 200,
     "name": "info.jpg"
    },
    "photos": [
@@ -420,10 +420,10 @@
    ],
    "scenes": [],
    "cover": {
-    "thumb": "thumbs/448f3743e3bd.jpg",
-    "src": "web/448f3743e3bd.jpg",
+    "thumb": "thumbs/fadbc635ea7e.jpg",
+    "src": "web/fadbc635ea7e.jpg",
     "w": 600,
-    "h": 800,
+    "h": 849,
     "name": "poster.jpg"
    },
    "video": {
@@ -431,10 +431,10 @@
     "src": "works/4_사이버 비트/video.mp4"
    },
    "info": {
-    "thumb": "thumbs/60c8e9b8ef31.jpg",
-    "src": "web/60c8e9b8ef31.jpg",
+    "thumb": "thumbs/6f2a946c274e.jpg",
+    "src": "web/6f2a946c274e.jpg",
     "w": 800,
-    "h": 600,
+    "h": 200,
     "name": "info.jpg"
    },
    "photos": [],
