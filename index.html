@@ -71,6 +71,7 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .wcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,7,20,.96) 0%,rgba(8,7,20,.9) 30%,rgba(8,7,20,.55) 45%,rgba(8,7,20,0) 65%)}
 .wcard .t{position:absolute;inset:auto 0 0 0;z-index:1;padding:28px;display:flex;flex-direction:column;align-items:flex-start}
+.wcard .t .badge{background:rgba(17,17,19,.55);border:1px solid rgba(255,255,255,.4);color:#fff;padding:5px 13px;font-weight:700;backdrop-filter:blur(6px)}
 .wcard .t b{margin-top:12px;font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.045em}
 .wcard .go{margin-top:10px;font-size:14px;font-weight:700;color:rgba(255,255,255,.7);transition:color .2s}
 .wdots{display:none}
@@ -167,6 +168,12 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .vtabs{display:flex;gap:10px;flex-wrap:wrap}
 .vtabs button{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid #5A5A62;background:#1F1F24;color:#E4E4E8;font-size:16px;font-weight:600}
 .vtabs button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:#111113;font-weight:800}
+.vleft{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vsort{position:relative;display:inline-flex;align-items:center}
+.vsort::after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:2px solid #111113;border-bottom:2px solid #111113;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.vsort select{appearance:none;-webkit-appearance:none;min-height:46px;padding:0 46px 0 22px;border-radius:999px;border:1px solid var(--yellow);background:var(--yellow);color:#111113;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.vsort select option{background:#1C1C1E;color:#fff}
+.vleft .bar{width:1px;height:24px;background:#5A5A62;margin:0 4px}
 .vdate{position:relative;display:inline-flex;align-items:center}
 .vdate[hidden]{display:none}
 .vdate svg{position:absolute;left:18px;width:22px;height:22px;color:#fff;pointer-events:none}
@@ -366,7 +373,7 @@ function home(){
     <div class="wrap">${head('PERFORMANCE FILM','','공연 영상','LED 월 위의 무대를 공연 영상과 홍보영상으로 다시 만나보세요')}
       <div class="vscreen" id="vscreen"></div>
       <p class="vtitle">영상 목록 <em id="vcount">${V.length}</em></p>
-      <div class="vbar"><div class="vtabs" role="group" aria-label="영상 분류"><button type="button" data-f="all" aria-pressed="true">전체</button>${cnt('show')?'<button type="button" data-f="show" aria-pressed="false">공연 영상</button>':''}${cnt('promo')?'<button type="button" data-f="promo" aria-pressed="false">홍보 영상</button>':''}</div>
+      <div class="vbar"><div class="vleft"><label class="vsort"><span class="sr">정렬</span><select id="vsort"><option value="new">최신순</option><option value="old">오래된순</option></select></label><span class="bar" aria-hidden="true"></span><div class="vtabs" role="group" aria-label="영상 분류">${cnt('show')?'<button type="button" data-f="show" aria-pressed="false">공연 영상</button>':''}${cnt('promo')?'<button type="button" data-f="promo" aria-pressed="false">홍보 영상</button>':''}</div></div>
         <label class="vdate"><span class="sr">날짜 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><select id="vdate"></select></label></div>
       <div class="vthumbs" id="vlist"></div>
     </div>
@@ -422,11 +429,12 @@ function home(){
   wdots.forEach(b=>b.onclick=()=>{const c=wc[+b.dataset.k];wg.scrollTo({left:c.offsetLeft-(wg.clientWidth-c.offsetWidth)/2,behavior:'smooth'})});
 
   /* 공연 영상 */
-  let vf='all',vd='',vi=0,vlim=12;
+  let vf='all',vd='',vs='new',vi=0,vlim=12;
   const curSe=ws[current(ws)]?.season;
   vi=V.findIndex(v=>v.video&&v.season===curSe);if(vi<0)vi=Math.max(0,V.findIndex(v=>v.video));
   if(V.some(v=>v.date))vi=Math.max(0,V.findIndex(v=>v.video));
-  const visible=()=>V.map((v,i)=>[v,i]).filter(([v])=>(vf==='all'||v.kind===vf)&&(!vd||dKey(v.date)===vd));
+  const visible=()=>{const a=V.map((v,i)=>[v,i]).filter(([v])=>(vf==='all'||v.kind===vf)&&(!vd||dKey(v.date)===vd));
+    if(vs==='old'){const d=a.filter(([v])=>v.date).reverse(),n=a.filter(([v])=>!v.date);return d.concat(n)}return a};
   function drawDates(){const sel=$('#vdate');if(!sel)return;
     const pool=V.filter(v=>vf==='all'||v.kind===vf),days={};pool.forEach(v=>{const k=dKey(v.date);if(k)days[k]=(days[k]||0)+1});
     const keys=Object.keys(days).sort().reverse(),months={};keys.forEach(k=>{const m=k.slice(0,7);(months[m]=months[m]||[]).push(k)});
@@ -441,9 +449,10 @@ function home(){
     sc.innerHTML=play&&v.video?player(v.video,v.cover,v.title):`${cv?`<img src="${cv}" alt="${esc(v.title)} 영상 표지">`:''}<span class="shade"></span>${v.season?`<span class="chip">${esc(v.season)}</span>`:''}${v.video?`<button class="go" type="button" aria-label="${esc(v.title)} 재생"><span class="play"></span></button>`:''}<div class="vcap"><h3>${esc(v.title)}</h3><span class="d">${esc((dDot(v.date)||'날짜 미정')+(v.time?' '+v.time:''))}</span>${v.video?`<span class="dur" data-len="${i}">${esc(v.length||'--:--')}</span>`:'<span class="ready">영상 준비 중</span>'}</div>`;
     sc.querySelector('.go')?.addEventListener('click',()=>pickV(i,true));
     $$('#vlist button').forEach(b=>b.setAttribute('aria-current',+b.dataset.v===i))}
-  function setFilter(f){vf=f;$$('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));drawDates();drawList();
+  function setFilter(f){vf=vf===f?'all':f;$$('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===vf));drawDates();drawList();
     const vis=visible();if(!vis.some(([,i])=>i===vi)&&vis.length)pickV(vis[0][1],false)}
   $$('.vtabs button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+  $('#vsort')?.addEventListener('change',e=>{vs=e.target.value;drawList()});
   if(V.length){drawDates();drawList();pickV(vi,false)}
   /* 길이 정보가 없는 영상 파일은 브라우저에서 길이를 읽어 채움 */
   const fmtLen=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
