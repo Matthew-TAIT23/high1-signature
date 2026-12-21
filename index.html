@@ -445,7 +445,7 @@ function home(){
     Object.keys(showDays).forEach(k=>{const n=pool.filter(v=>!v.date&&onDay(v,k)).length;if(n)days[k]=(days[k]||0)+n});
     const keys=Object.keys(days).sort().reverse(),months={};keys.forEach(k=>{const m=k.slice(0,7);(months[m]=months[m]||[]).push(k)});
     if(vd&&!days[vd])vd='';
-    sel.innerHTML=`<option value="">전체 날짜 (${pool.length}편)</option>`+Object.keys(months).map(m=>`<optgroup label="${+m.slice(0,4)}년 ${+m.slice(5)}월">${months[m].map(k=>`<option value="${k}"${k===vd?' selected':''}>${dLong(k)} · ${days[k]}편</option>`).join('')}</optgroup>`).join('');}
+    sel.innerHTML=`<option value="">날짜 선택</option>`+Object.keys(months).map(m=>`<optgroup label="${+m.slice(0,4)}년 ${+m.slice(5)}월">${months[m].map(k=>`<option value="${k}"${k===vd?' selected':''}>${dLong(k)} · ${days[k]}편</option>`).join('')}</optgroup>`).join('');}
   function drawList(){const L=$('#vlist');if(!L)return;const vis=visible(),shown=vd?vis:vis.slice(0,4);
     $('#vcount').textContent=vis.length;
     L.innerHTML=shown.length?shown.map(([v,i])=>{const cv=coverImg(v.cover,v.video);return `<button type="button" data-v="${i}" aria-current="${i===vi}" aria-label="${esc(v.title)} ${esc(dDot(v.date))} 영상"><span class="im">${cv?`<img loading="lazy" src="${cv}" alt="">`:''}<span class="sh"></span>${v.season?`<span class="sc">${esc(half(v.season))}</span>`:''}<span class="row"><b>${esc(v.title)}</b><i>${esc(dDot(v.date)||dDot(vd)||'날짜 미정')}</i><span data-len="${i}">${v.video?esc(v.length||'--:--'):'준비 중'}</span></span></span></button>`}).join(''):'<p class="vnone">선택한 날짜에 등록된 영상이 없습니다.</p>';
