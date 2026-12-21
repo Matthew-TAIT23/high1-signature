@@ -196,6 +196,8 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .vthumbs button:hover .im{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
 .vthumbs button[aria-current=true]:hover .im{box-shadow:0 0 0 3px var(--yellow)}
 .psec .vthumbs button:hover .im{box-shadow:0 0 0 2px var(--line)}
+.psec .vthumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.psec .vthumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.psec .vthumbs .im .row b{font-size:12px}.psec .vthumbs .im .row span{display:none}}
 /* 홍보 영상 슬라이드 */
 .pslider{position:relative;margin-top:48px}
 .ptrack{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-lg);cursor:grab;overscroll-behavior-x:contain}
@@ -493,15 +495,17 @@ function home(){
   const tr=$('#ptrack');let pi=0,dg=null,dragged=false;
   function pSlide(i,play){const el=tr.children[i];el.innerHTML=vScreen(P[i],i,play,'','data-plen');
     el.querySelector('.go')?.addEventListener('click',()=>pSlide(i,true))}
+  /* 아래 목록: 지금 영상 다음 3편 (끝에 닿으면 처음부터) */
+  function drawP(){const n=Math.min(3,P.length-1),L=$('#plist');
+    L.innerHTML=Array.from({length:n},(_,k)=>(pi+1+k)%P.length).map(i=>vThumb(P[i],i,false,'','data-plen')).join('');
+    L.querySelectorAll('button').forEach(b=>b.onclick=()=>{goP(+b.dataset.v);$('.pslider').scrollIntoView({block:'center'})})}
   function pMark(i){if(i!==pi)pSlide(pi,false);pi=i;   /* 넘기면 재생 중이던 영상은 멈춤 */
-    $$('#plist button').forEach(b=>b.setAttribute('aria-current',+b.dataset.v===i));
+    drawP();
     $$('.pdots button').forEach(b=>b.setAttribute('aria-current',+b.dataset.k===i));
     if($('#pprev')){$('#pprev').disabled=i===0;$('#pnext').disabled=i===P.length-1}}
   function goP(i){i=Math.max(0,Math.min(P.length-1,i));tr.scrollTo({left:tr.children[i].offsetLeft,behavior:'smooth'})}
   if(tr&&P.length){
     P.forEach((v,i)=>pSlide(i,false));
-    $('#plist').innerHTML=P.map((v,i)=>vThumb(v,i,i===0,'','data-plen')).join('');
-    $$('#plist button').forEach(b=>b.onclick=()=>{goP(+b.dataset.v);$('.pslider').scrollIntoView({block:'center'})});
     $$('.pdots button').forEach(b=>b.onclick=()=>goP(+b.dataset.k));
     $('#pprev')?.addEventListener('click',()=>goP(pi-1));$('#pnext')?.addEventListener('click',()=>goP(pi+1));
     let ptk=0;tr.addEventListener('scroll',()=>{cancelAnimationFrame(ptk);ptk=requestAnimationFrame(()=>{
