@@ -739,7 +739,10 @@
     "h": 450,
     "name": "poster.jpg"
    },
-   "video": null,
+   "video": {
+    "type": "file",
+    "src": "promo/3_h1-a/video.mp4"
+   },
    "overlay": false
   },
   {
@@ -754,7 +757,10 @@
     "h": 450,
     "name": "poster.jpg"
    },
-   "video": null,
+   "video": {
+    "type": "file",
+    "src": "promo/4_h1-b/video.mp4"
+   },
    "overlay": false
   }
  ],
