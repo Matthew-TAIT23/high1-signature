@@ -415,7 +415,7 @@ function home(){
       <div class="btns">${w.video?'<button class="btn" type="button" data-act="play">▶ 공연 영상</button>':''}${w.cards.length?`<button class="btn gray" type="button" data-act="cards">카드뉴스 보기</button>`:''}<a class="btn gray" href="#gallery${w.photos.length?'-'+esc(w.id):''}">현장 사진</a></div></div></div>`;
     const el=$('#wd-body');
     el.querySelector('[data-act=cards]')?.addEventListener('click',()=>openCards(w,0));
-    el.querySelector('[data-act=play]')?.addEventListener('click',()=>{const k=V.findIndex(v=>v.work===w.id);if(k<0)return;closeAll();setFilter('all');pickV(k,true);$('#videos').scrollIntoView()});
+    el.querySelector('[data-act=play]')?.addEventListener('click',()=>{const k=V.findIndex(v=>v.work===w.id);if(k<0)return;closeAll();setFilter('show');pickV(k,true);$('#videos').scrollIntoView()});
     $('#wd .wd-panel').scrollTop=0;open($('#wd'))}
   $$('.wcard').forEach(b=>b.onclick=()=>openWork(ws.find(x=>x.id===b.dataset.w)));
   /* 모바일 캐러셀: 가운데 카드 강조 + 점 */
@@ -430,38 +430,41 @@ function home(){
   wdots.forEach(b=>b.onclick=()=>{const c=wc[+b.dataset.k];wg.scrollTo({left:c.offsetLeft-(wg.clientWidth-c.offsetWidth)/2,behavior:'smooth'})});
 
   /* 공연 영상 */
-  let vf='all',vd='',vs='new',vi=0,vlim=12;
-  const curSe=ws[current(ws)]?.season;
-  vi=V.findIndex(v=>v.video&&v.season===curSe);if(vi<0)vi=Math.max(0,V.findIndex(v=>v.video));
-  if(V.some(v=>v.date))vi=Math.max(0,V.findIndex(v=>v.video));
+  let vf=cnt('show')?'show':'promo',vd='',vs='new',vi=0,vlim=12;
+  const curSe=ws[current(ws)]?.season,inF=v=>v.kind===vf;
+  vi=V.findIndex(v=>inF(v)&&v.video&&v.season===curSe);if(vi<0)vi=V.findIndex(v=>inF(v)&&v.video);if(vi<0)vi=Math.max(0,V.findIndex(inF));
+  if(V.some(v=>v.date&&inF(v)))vi=Math.max(0,V.findIndex(v=>inF(v)&&v.video));
+  /* 홍보영상은 날짜를 표시하지 않음 */
+  const vDate=v=>v.kind==='promo'?'':(dDot(v.date)||dDot(vd)||'날짜 미정');
   /* 공연일: 작품 공연 기간(올해, 오늘까지)의 날마다 그 시즌 영상을 묶음 */
   const yr=new Date().getFullYear(),today=new Date();today.setHours(0,0,0,0);
   const showDays={};ws.forEach(w=>{const [a,b]=pperiod(w.period);if(!a||!w.season)return;
     for(const d=new Date(a);d<=(b||a)&&d<=today;d.setDate(d.getDate()+1)){if(d.getFullYear()!==yr)continue;
       const k=dKey(`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`);(showDays[k]=showDays[k]||new Set()).add(w.season)}});
   const onDay=(v,k)=>v.date?dKey(v.date)===k:!!(showDays[k]&&showDays[k].has(v.season));
-  const visible=()=>{const a=V.map((v,i)=>[v,i]).filter(([v])=>(vf==='all'||v.kind===vf)&&(!vd||onDay(v,vd)));
+  const visible=()=>{const a=V.map((v,i)=>[v,i]).filter(([v])=>v.kind===vf&&(!vd||onDay(v,vd)));
     if(vs==='old'){const d=a.filter(([v])=>v.date).reverse(),n=a.filter(([v])=>!v.date);return d.concat(n)}return a};
   function drawDates(){const sel=$('#vdate');if(!sel)return;
-    const pool=V.filter(v=>vf==='all'||v.kind===vf),days={};pool.forEach(v=>{const k=dKey(v.date);if(k)days[k]=(days[k]||0)+1});
+    sel.closest('.vdate').hidden=vf==='promo';if(vf==='promo'){vd='';return}
+    const pool=V.filter(v=>v.kind===vf),days={};pool.forEach(v=>{const k=dKey(v.date);if(k)days[k]=(days[k]||0)+1});
     Object.keys(showDays).forEach(k=>{const n=pool.filter(v=>!v.date&&onDay(v,k)).length;if(n)days[k]=(days[k]||0)+n});
     const keys=Object.keys(days).sort().reverse(),months={};keys.forEach(k=>{const m=k.slice(0,7);(months[m]=months[m]||[]).push(k)});
     if(vd&&!days[vd])vd='';
     sel.innerHTML=`<option value="">날짜 선택</option>`+Object.keys(months).map(m=>`<optgroup label="${+m.slice(0,4)}년 ${+m.slice(5)}월">${months[m].map(k=>`<option value="${k}"${k===vd?' selected':''}>${dLong(k)} · ${days[k]}편</option>`).join('')}</optgroup>`).join('');}
   function drawList(){const L=$('#vlist');if(!L)return;const vis=visible(),shown=vd?vis:vis.slice(0,4);
     $('#vcount').textContent=vis.length;
-    L.innerHTML=shown.length?shown.map(([v,i])=>{const cv=coverImg(v.cover,v.video);return `<button type="button" data-v="${i}" aria-current="${i===vi}" aria-label="${esc(v.title)} ${esc(dDot(v.date))} 영상"><span class="im">${cv?`<img loading="lazy" src="${cv}" alt="">`:''}<span class="sh"></span>${v.season?`<span class="sc">${esc(half(v.season))}</span>`:''}<span class="row"><b>${esc(v.title)}</b><i>${esc(dDot(v.date)||dDot(vd)||'날짜 미정')}</i><span data-len="${i}">${v.video?esc(v.length||'--:--'):'준비 중'}</span></span></span></button>`}).join(''):'<p class="vnone">선택한 날짜에 등록된 영상이 없습니다.</p>';
+    L.innerHTML=shown.length?shown.map(([v,i])=>{const cv=coverImg(v.cover,v.video);return `<button type="button" data-v="${i}" aria-current="${i===vi}" aria-label="${esc(v.title)} ${esc(dDot(v.date))} 영상"><span class="im">${cv?`<img loading="lazy" src="${cv}" alt="">`:''}<span class="sh"></span>${v.season?`<span class="sc">${esc(half(v.season))}</span>`:''}<span class="row"><b>${esc(v.title)}</b>${v.kind==='promo'?'':`<i>${esc(vDate(v))}</i>`}<span data-len="${i}">${v.video?esc(v.length||'--:--'):'준비 중'}</span></span></span></button>`}).join(''):'<p class="vnone">선택한 날짜에 등록된 영상이 없습니다.</p>';
     L.querySelectorAll('button').forEach(b=>b.onclick=()=>{pickV(+b.dataset.v,false);$('#vscreen').scrollIntoView({block:'center'})})}
   $('#vdate')?.addEventListener('change',e=>{vd=e.target.value;drawList();const vis=visible();if(vis.length)pickV(vis.some(([,i])=>i===vi)?vi:vis[0][1],false)});
   function pickV(i,play){vi=i;const v=V[i],sc=$('#vscreen');if(!sc)return;const cv=coverImg(v.cover,v.video);
-    sc.innerHTML=play&&v.video?player(v.video,v.cover,v.title):`${cv?`<img src="${cv}" alt="${esc(v.title)} 영상 표지">`:''}<span class="shade"></span>${v.season?`<span class="chip">${esc(v.season)}</span>`:''}${v.video?`<button class="go" type="button" aria-label="${esc(v.title)} 재생"><span class="play"></span></button>`:''}<div class="vcap"><h3>${esc(v.title)}</h3><span class="d">${esc((dDot(v.date)||dDot(vd)||'날짜 미정')+(v.time?' '+v.time:''))}</span>${v.video?`<span class="dur" data-len="${i}">${esc(v.length||'--:--')}</span>`:'<span class="ready">영상 준비 중</span>'}</div>`;
+    sc.innerHTML=play&&v.video?player(v.video,v.cover,v.title):`${cv?`<img src="${cv}" alt="${esc(v.title)} 영상 표지">`:''}<span class="shade"></span>${v.season?`<span class="chip">${esc(v.season)}</span>`:''}${v.video?`<button class="go" type="button" aria-label="${esc(v.title)} 재생"><span class="play"></span></button>`:''}<div class="vcap"><h3>${esc(v.title)}</h3><span class="d">${esc(vDate(v)+(vDate(v)&&v.time?' '+v.time:''))}</span>${v.video?`<span class="dur" data-len="${i}">${esc(v.length||'--:--')}</span>`:'<span class="ready">영상 준비 중</span>'}</div>`;
     sc.querySelector('.go')?.addEventListener('click',()=>pickV(i,true));
     $$('#vlist button').forEach(b=>b.setAttribute('aria-current',+b.dataset.v===i))}
-  function setFilter(f){vf=vf===f?'all':f;$$('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===vf));drawDates();drawList();
+  function setFilter(f){vf=f;$$('.vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===vf));drawDates();drawList();
     const vis=visible();if(!vis.some(([,i])=>i===vi)&&vis.length)pickV(vis[0][1],false)}
   $$('.vtabs button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
   $('#vsort')?.addEventListener('change',e=>{vs=e.target.value;drawList()});
-  if(V.length){drawDates();drawList();pickV(vi,false)}
+  if(V.length){setFilter(vf);pickV(vi,false)}
   /* 길이 정보가 없는 영상 파일은 브라우저에서 길이를 읽어 채움 */
   const fmtLen=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
   V.forEach((v,i)=>{if(v.length||!v.video||v.video.type!=='file')return;const el=document.createElement('video');el.preload='metadata';el.muted=true;
