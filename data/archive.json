@@ -752,6 +752,52 @@
    "overlay": false
   }
  ],
+ "videos": [
+  {
+   "title": "사이버 비트",
+   "work": "사이버 비트",
+   "kind": "show",
+   "date": "2026-12-10",
+   "time": "20:00",
+   "length": "14:37",
+   "season": "2026 하반기",
+   "cover": {"thumb": "videos/2026-12-10_3부/poster.jpg", "src": "videos/2026-12-10_3부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
+   "video": {"type": "file", "src": "videos/2026-12-10_3부/video.mp4"}
+  },
+  {
+   "title": "조선의 비트",
+   "work": "조선의 비트",
+   "kind": "show",
+   "date": "2026-12-06",
+   "time": "15:30",
+   "length": "15:47",
+   "season": "2026 하반기",
+   "cover": {"thumb": "videos/2026-12-06_1부/poster.jpg", "src": "videos/2026-12-06_1부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
+   "video": {"type": "file", "src": "videos/2026-12-06_1부/video.mp4"}
+  },
+  {
+   "title": "사이버 비트",
+   "work": "사이버 비트",
+   "kind": "show",
+   "date": "2026-08-08",
+   "time": "20:00",
+   "length": "15:12",
+   "season": "2026 하반기",
+   "cover": {"thumb": "videos/2026-08-08_3부/poster.jpg", "src": "videos/2026-08-08_3부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
+   "video": {"type": "file", "src": "videos/2026-08-08_3부/video.mp4"}
+  },
+  {
+   "title": "조선의 비트",
+   "work": "조선의 비트",
+   "kind": "show",
+   "date": "2026-07-04",
+   "time": "17:40",
+   "length": "16:34",
+   "season": "2026 하반기",
+   "cover": {"thumb": "videos/2026-07-04_2부/poster.jpg", "src": "videos/2026-07-04_2부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
+   "video": {"type": "file", "src": "videos/2026-07-04_2부/video.mp4"}
+  }
+ ],
  "makings": [
   {
    "title": "메이킹 필름",
