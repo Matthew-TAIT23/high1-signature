@@ -703,8 +703,8 @@
    "desc": "",
    "chapters": [],
    "cover": {
-    "thumb": "thumbs/5f60173c2c17.jpg",
-    "src": "web/5f60173c2c17.jpg",
+    "thumb": "thumbs/promo-h2a-t70.jpg",
+    "src": "web/promo-h2a-t70.jpg",
     "w": 800,
     "h": 450,
     "name": "poster.jpg"
@@ -713,6 +713,7 @@
     "type": "file",
     "src": "promo/1_h2-a/video.mp4"
    },
+   "coverText": true,
    "overlay": false
   },
   {
