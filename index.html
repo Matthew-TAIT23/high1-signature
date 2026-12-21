@@ -352,7 +352,7 @@ function buildVideos(){
   [...seasons,''].forEach(se=>{
     ws.filter(w=>(w.season||'')===se&&w.video).forEach(w=>out.push({kind:'show',tag:'공연 영상',title:w.title,season:w.season,desc:w.line,cover:still(w),video:w.video,work:w.id,date:w.videoDate||'',length:w.videoLength||''}));
     const pp=ps.filter(p=>(p.season||'')===se);
-    pp.forEach((p,i)=>out.push({kind:'promo',tag:'홍보영상',title:(!p.title||p.title==='공연 홍보영상')?`${se?se+' ':''}홍보영상${pp.length>1?' '+(i+1):''}`:p.title,season:p.season,desc:p.desc,cover:p.cover,video:p.video,date:p.date||'',length:p.length||''}));
+    pp.forEach((p,i)=>out.push({kind:'promo',tag:'홍보영상',title:(!p.title||p.title==='공연 홍보영상')?`${se?se+' ':''}홍보영상${pp.length>1?' '+(i+1):''}`:p.title,season:p.season,desc:p.desc,cover:p.cover,video:p.video,date:p.date||'',length:p.length||'',coverText:!!p.coverText}));
   });
   /* videos/ 폴더의 날짜별 영상 (있으면) */
   (A.videos||[]).forEach(v=>{const w=ws.find(x=>x.id===v.work||x.title===v.work);
@@ -450,8 +450,9 @@ function home(){
   wdots.forEach(b=>b.onclick=()=>{const c=wc[+b.dataset.k];wg.scrollTo({left:c.offsetLeft-(wg.clientWidth-c.offsetWidth)/2,behavior:'smooth'})});
 
   /* 영상 화면·목록 공통 마크업 (d: 날짜 글자, lk: 길이 표시 속성) */
-  const vScreen=(v,i,play,d,lk)=>{const cv=coverImg(v.cover,v.video);
-    return play&&v.video?player(v.video,v.cover,v.title):`${cv?`<img src="${cv}" alt="${esc(v.title)} 영상 표지">`:''}<span class="shade"></span>${v.season?`<span class="chip">${esc(v.season)}</span>`:''}${v.video?`<button class="go" type="button" aria-label="${esc(v.title)} 재생"><span class="play"></span></button>`:''}<div class="vcap"><h3>${esc(v.title)}</h3><span class="d">${esc(d)}</span>${v.video?`<span class="dur" ${lk}="${i}">${esc(v.length||'--:--')}</span>`:'<span class="ready">영상 준비 중</span>'}</div>`};
+  /* coverText: 표지 그림에 제목·시즌이 이미 들어 있으면 화면 위 제목·시즌 글자는 생략 */
+  const vScreen=(v,i,play,d,lk)=>{const cv=coverImg(v.cover,v.video),t=v.coverText;
+    return play&&v.video?player(v.video,v.cover,v.title):`${cv?`<img src="${cv}" alt="${esc(v.title)} 영상 표지">`:''}${t?'':'<span class="shade"></span>'}${v.season&&!t?`<span class="chip">${esc(v.season)}</span>`:''}${v.video?`<button class="go" type="button" aria-label="${esc(v.title)} 재생"><span class="play"></span></button>`:''}<div class="vcap">${t?'<span class="d"></span>':`<h3>${esc(v.title)}</h3>`}<span class="d">${esc(d)}</span>${v.video?`<span class="dur" ${lk}="${i}">${esc(v.length||'--:--')}</span>`:'<span class="ready">영상 준비 중</span>'}</div>`};
   const vThumb=(v,i,cur,d,lk)=>{const cv=coverImg(v.cover,v.video);
     return `<button type="button" data-v="${i}" aria-current="${cur}" aria-label="${esc(v.title)} ${esc(d)} 영상"><span class="im">${cv?`<img loading="lazy" src="${cv}" alt="">`:''}<span class="sh"></span>${v.season?`<span class="sc">${esc(half(v.season))}</span>`:''}<span class="row"><b>${esc(v.title)}</b>${d?`<i>${esc(d)}</i>`:''}<span ${lk}="${i}">${v.video?esc(v.length||'--:--'):'준비 중'}</span></span></span></button>`};
 

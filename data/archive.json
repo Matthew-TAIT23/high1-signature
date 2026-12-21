@@ -721,8 +721,8 @@
    "desc": "",
    "chapters": [],
    "cover": {
-    "thumb": "thumbs/c2ef0fdbe6c8.jpg",
-    "src": "web/c2ef0fdbe6c8.jpg",
+    "thumb": "thumbs/promo-h1a-t70.jpg",
+    "src": "web/promo-h1a-t70.jpg",
     "w": 800,
     "h": 450,
     "name": "poster.jpg"
@@ -731,6 +731,7 @@
     "type": "file",
     "src": "promo/3_h1-a/video.mp4"
    },
+   "coverText": true,
    "overlay": false
   },
   {
@@ -739,8 +740,8 @@
    "desc": "",
    "chapters": [],
    "cover": {
-    "thumb": "thumbs/78979c7b3e23.jpg",
-    "src": "web/78979c7b3e23.jpg",
+    "thumb": "thumbs/promo-h1b-t70.jpg",
+    "src": "web/promo-h1b-t70.jpg",
     "w": 800,
     "h": 450,
     "name": "poster.jpg"
@@ -749,6 +750,7 @@
     "type": "file",
     "src": "promo/4_h1-b/video.mp4"
    },
+   "coverText": true,
    "overlay": false
   }
  ],
