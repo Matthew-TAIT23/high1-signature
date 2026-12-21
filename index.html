@@ -195,9 +195,22 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .vthumbs button[aria-current=true] .row b{color:var(--yellow)}
 .vthumbs button:hover .im{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
 .vthumbs button[aria-current=true]:hover .im{box-shadow:0 0 0 3px var(--yellow)}
-.psec .vscreen{margin-top:48px}
 .psec .vthumbs button:hover .im{box-shadow:0 0 0 2px var(--line)}
-@media(max-width:760px){.psec .vscreen{margin-top:32px}}
+/* 홍보 영상 슬라이드 */
+.pslider{position:relative;margin-top:48px}
+.ptrack{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-lg);cursor:grab;overscroll-behavior-x:contain}
+.ptrack::-webkit-scrollbar{display:none}
+.ptrack.drag{scroll-snap-type:none;cursor:grabbing}
+.ptrack .vscreen{flex:0 0 100%;margin-top:0;scroll-snap-align:start}
+.ptrack img{-webkit-user-drag:none;user-select:none}
+.pnav{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111113;font-size:28px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s}
+.pnav.prev{left:20px}.pnav.next{right:20px}
+.pnav:disabled{opacity:0;pointer-events:none}
+.pdots{display:flex;justify-content:center;gap:4px;margin-top:14px}
+.pdots button{width:28px;height:28px;border:0;padding:0;background:none;display:grid;place-items:center}
+.pdots i{display:block;width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+.pdots button[aria-current=true] i{width:22px;background:var(--yellow)}
+@media(max-width:760px){.pslider{margin-top:32px}.pnav{display:none}}
 .vnone{padding:60px 0;text-align:center;color:#A8A8B0;grid-column:1/-1}
 @media(max-width:1000px){.vthumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.vcap h3{font-size:30px}}
 @media(max-width:760px){.band{margin-top:96px;padding:72px 0}.vscreen{margin-top:32px}.play{width:56px;height:56px}.play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px}.chip{left:14px;top:14px;font-size:12px;padding:4px 10px}.vcap{left:16px;right:16px;bottom:14px;gap:8px}.vcap h3{font-size:20px}.vcap .d{font-size:13px}.dur{font-size:12px;padding:3px 8px}.vtitle{margin-top:40px;font-size:22px}.vbar{flex-direction:column;align-items:stretch}.vdate select{width:100%}.vthumbs .im .row b{font-size:14px}.vthumbs .im .row i{display:none}}
@@ -386,7 +399,8 @@ function home(){
 
   ${P.length?`<section class="sec psec" id="promo"><div class="wrap">
     ${head('PROMOTION','','홍보 영상','시즌별 공연 홍보영상을 모았습니다')}
-    <div class="vscreen" id="pscreen"></div>
+    <div class="pslider" role="region" aria-roledescription="슬라이드" aria-label="홍보 영상"><div class="ptrack" id="ptrack">${P.map(()=>'<div class="vscreen"></div>').join('')}</div>${P.length>1?'<button class="pnav prev" id="pprev" type="button" aria-label="이전 홍보 영상">‹</button><button class="pnav next" id="pnext" type="button" aria-label="다음 홍보 영상">›</button>':''}</div>
+    ${P.length>1?`<div class="pdots" role="group" aria-label="홍보 영상 넘기기">${P.map((v,i)=>`<button type="button" data-k="${i}" aria-label="${i+1}번째 홍보 영상"><i></i></button>`).join('')}</div>`:''}
     <div class="vthumbs" id="plist"></div>
   </div></section>`:'<span id="promo"></span>'}
 
@@ -475,15 +489,32 @@ function home(){
   $('#vsort')?.addEventListener('change',e=>{vs=e.target.value;drawList()});
   if(V.length){drawDates();drawList();pickV(vi,false)}
 
-  /* 홍보 영상 (날짜 없음) */
-  let pi=Math.max(0,P.findIndex(v=>v.video));
-  function pickP(i,play){pi=i;const sc=$('#pscreen');if(!sc)return;
-    sc.innerHTML=vScreen(P[i],i,play,'','data-plen');
-    sc.querySelector('.go')?.addEventListener('click',()=>pickP(i,true));
-    $$('#plist button').forEach(b=>b.setAttribute('aria-current',+b.dataset.v===i))}
-  if(P.length){$('#plist').innerHTML=P.map((v,i)=>vThumb(v,i,i===pi,'','data-plen')).join('');
-    $$('#plist button').forEach(b=>b.onclick=()=>{pickP(+b.dataset.v,false);$('#pscreen').scrollIntoView({block:'center'})});
-    pickP(pi,false)}
+  /* 홍보 영상 (날짜 없음) — 옆으로 밀어 넘기는 슬라이드 */
+  const tr=$('#ptrack');let pi=0,dg=null,dragged=false;
+  function pSlide(i,play){const el=tr.children[i];el.innerHTML=vScreen(P[i],i,play,'','data-plen');
+    el.querySelector('.go')?.addEventListener('click',()=>pSlide(i,true))}
+  function pMark(i){if(i!==pi)pSlide(pi,false);pi=i;   /* 넘기면 재생 중이던 영상은 멈춤 */
+    $$('#plist button').forEach(b=>b.setAttribute('aria-current',+b.dataset.v===i));
+    $$('.pdots button').forEach(b=>b.setAttribute('aria-current',+b.dataset.k===i));
+    if($('#pprev')){$('#pprev').disabled=i===0;$('#pnext').disabled=i===P.length-1}}
+  function goP(i){i=Math.max(0,Math.min(P.length-1,i));tr.scrollTo({left:tr.children[i].offsetLeft,behavior:'smooth'})}
+  if(tr&&P.length){
+    P.forEach((v,i)=>pSlide(i,false));
+    $('#plist').innerHTML=P.map((v,i)=>vThumb(v,i,i===0,'','data-plen')).join('');
+    $$('#plist button').forEach(b=>b.onclick=()=>{goP(+b.dataset.v);$('.pslider').scrollIntoView({block:'center'})});
+    $$('.pdots button').forEach(b=>b.onclick=()=>goP(+b.dataset.k));
+    $('#pprev')?.addEventListener('click',()=>goP(pi-1));$('#pnext')?.addEventListener('click',()=>goP(pi+1));
+    let ptk=0;tr.addEventListener('scroll',()=>{cancelAnimationFrame(ptk);ptk=requestAnimationFrame(()=>{
+      const w=tr.children[0].offsetWidth+16,i=Math.max(0,Math.min(P.length-1,Math.round(tr.scrollLeft/w)));if(i!==pi)pMark(i)})},{passive:true});
+    /* 마우스로 끌어서 넘기기 (터치는 브라우저 기본 스와이프) */
+    tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;dg={x:e.clientX,l:tr.scrollLeft,i:pi,moved:false}});
+    addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x;
+      if(!dg.moved&&Math.abs(dx)>6){dg.moved=true;tr.classList.add('drag')}if(dg.moved)tr.scrollLeft=dg.l-dx});
+    addEventListener('pointerup',e=>{if(!dg)return;const dx=e.clientX-dg.x,d=dg;dg=null;if(!d.moved)return;
+      tr.classList.remove('drag');dragged=true;setTimeout(()=>dragged=false,0);goP(d.i+(dx<-60?1:dx>60?-1:0))});
+    tr.addEventListener('click',e=>{if(dragged){e.stopPropagation();e.preventDefault()}},true);
+    tr.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')goP(pi-1);if(e.key==='ArrowRight')goP(pi+1)});
+    pMark(0)}
 
   /* 길이 정보가 없는 영상 파일은 브라우저에서 길이를 읽어 채움 */
   const fmtLen=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
