@@ -709,22 +709,10 @@
     "h": 450,
     "name": "poster.jpg"
    },
-   "video": null,
-   "overlay": false
-  },
-  {
-   "title": "공연 홍보영상",
-   "season": "2026 하반기",
-   "desc": "",
-   "chapters": [],
-   "cover": {
-    "thumb": "thumbs/b434503f3836.jpg",
-    "src": "web/b434503f3836.jpg",
-    "w": 800,
-    "h": 450,
-    "name": "poster.jpg"
+   "video": {
+    "type": "file",
+    "src": "promo/1_h2-a/video.mp4"
    },
-   "video": null,
    "overlay": false
   },
   {
@@ -733,8 +721,8 @@
    "desc": "",
    "chapters": [],
    "cover": {
-    "thumb": "thumbs/78979c7b3e23.jpg",
-    "src": "web/78979c7b3e23.jpg",
+    "thumb": "thumbs/c2ef0fdbe6c8.jpg",
+    "src": "web/c2ef0fdbe6c8.jpg",
     "w": 800,
     "h": 450,
     "name": "poster.jpg"
@@ -751,8 +739,8 @@
    "desc": "",
    "chapters": [],
    "cover": {
-    "thumb": "thumbs/c2ef0fdbe6c8.jpg",
-    "src": "web/c2ef0fdbe6c8.jpg",
+    "thumb": "thumbs/78979c7b3e23.jpg",
+    "src": "web/78979c7b3e23.jpg",
     "w": 800,
     "h": 450,
     "name": "poster.jpg"
