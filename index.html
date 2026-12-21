@@ -208,7 +208,7 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .cn b{display:block;margin-top:14px;font-size:17px;font-weight:700}
 .cn .ct{display:flex;align-items:center;gap:8px;margin-top:14px}
 .cn .ct b{margin-top:0}
-.cn .cs{flex:none;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700}
+.cn .cs{flex:none;margin-left:auto;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* info band — 바탕 위에 바로 (안쪽 흰 박스 없음) */
@@ -389,7 +389,7 @@ function home(){
 
   ${cards.length?`<section class="sec" id="cards"><div class="wrap">
     ${head('CARD NEWS','','카드뉴스','작품의 이야기와 관람 포인트를 카드 한 장 한 장에 담았습니다')}
-    <div class="body cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"></figure><span class="ct">${w.season?`<span class="cs">${esc(half(w.season))}</span>`:''}<b>${esc(w.title)}</b></span></button>`).join('')}</div>
+    <div class="body cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"></figure><span class="ct"><b>${esc(w.title)}</b>${w.season?`<span class="cs">${esc(half(w.season))}</span>`:''}</span></button>`).join('')}</div>
   </div></section>`:'<span id="cards"></span>'}
 
   <section class="info" id="info"><div class="wrap">
