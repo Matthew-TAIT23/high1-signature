@@ -48,7 +48,7 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .hero-text{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:#fff;padding:0 80px}
 .hero h1{margin-top:20px;font-size:56px;line-height:1.15;font-weight:800;letter-spacing:-.055em;max-width:7.6em}
 .hero p{margin-top:16px;font-size:18px;color:rgba(255,255,255,.88);max-width:30em}
-@media(max-width:760px){.hero::after{background:linear-gradient(0deg,rgba(8,7,20,.85),rgba(8,7,20,.1) 75%)}.hero-text{justify-content:flex-end;padding:0 24px 40px}.hero h1{font-size:36px}.hero p{font-size:16px}}
+@media(max-width:760px){.hero{height:min(600px,72vh)}.hero>img{object-position:68% center}.hero::after{background:linear-gradient(0deg,rgba(8,7,20,.85),rgba(8,7,20,.1) 75%)}.hero-text{justify-content:flex-end;padding:0 24px 40px}.hero h1{font-size:36px}.hero p{font-size:16px}}
 
 /* badges & section heads */
 .badge{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--yellow);color:#111113;font-size:12px;font-weight:800;letter-spacing:.06em}
@@ -195,9 +195,6 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .vthumbs button[aria-current=true] .row b{color:var(--yellow)}
 .vthumbs button:hover .im{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
 .vthumbs button[aria-current=true]:hover .im{box-shadow:0 0 0 3px var(--yellow)}
-.psec .vthumbs button:hover .im{box-shadow:0 0 0 2px var(--line)}
-.psec .vthumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:760px){.psec .vthumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.psec .vthumbs .im .row b{font-size:12px}.psec .vthumbs .im .row span{display:none}}
 /* 홍보 영상 슬라이드 */
 .pslider{position:relative;margin-top:48px}
 .ptrack{position:relative;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-lg);cursor:grab;overscroll-behavior-x:contain}
@@ -215,7 +212,7 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 @media(max-width:760px){.pslider{margin-top:32px}.pnav{display:none}}
 .vnone{padding:60px 0;text-align:center;color:#A8A8B0;grid-column:1/-1}
 @media(max-width:1000px){.vthumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.vcap h3{font-size:30px}}
-@media(max-width:760px){.band{margin-top:96px;padding:72px 0}.vscreen{margin-top:32px}.play{width:56px;height:56px}.play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px}.chip{left:14px;top:14px;font-size:12px;padding:4px 10px}.vcap{left:16px;right:16px;bottom:14px;gap:8px}.vcap h3{font-size:20px}.vcap .d{font-size:13px}.dur{font-size:12px;padding:3px 8px}.vtitle{margin-top:40px;font-size:22px}.vbar{flex-direction:column;align-items:stretch}.vdate select{width:100%}.vthumbs .im .row b{font-size:14px}.vthumbs .im .row i{display:none}}
+@media(max-width:760px){.band{margin-top:96px;padding:72px 0}.vscreen{margin-top:32px}.play{width:56px;height:56px}.play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px}.chip{left:14px;top:14px;font-size:12px;padding:4px 10px}.vcap{left:16px;right:16px;bottom:14px;gap:8px}.vcap h3{font-size:20px}.vcap .d{font-size:13px}.dur{font-size:12px;padding:3px 8px}.vtitle{margin-top:40px;font-size:22px}.vbar{flex-wrap:nowrap;gap:8px}.vleft{flex:none}.vsort select{min-height:44px;padding:0 36px 0 16px;font-size:15px}.vsort::after{right:15px}.vdate{flex:1}.vdate select{width:100%;min-width:0;min-height:44px;padding:0 36px 0 44px;font-size:15px}.vdate svg{left:14px;width:20px;height:20px}.vdate::after{right:16px}.vthumbs .im .row b{font-size:14px}.vthumbs .im .row i{display:none}}
 
 /* card news */
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -225,9 +222,9 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .cn:hover img{transform:scale(1.03)}
 .cn b{display:block;margin-top:14px;font-size:17px;font-weight:700}
 .cn .ct{display:flex;align-items:center;gap:8px;margin-top:14px}
-.cn .ct b{margin-top:0}
-.cn .cs{flex:none;margin-left:auto;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700}
+.cn .ct b{margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn .cs{flex:none;margin-left:auto;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.cgrid{gap:12px}.cn .ct{gap:6px;margin-top:10px}.cn .ct b{font-size:15px;letter-spacing:-.04em}.cn .cs{padding:2px 8px;font-size:11px}}
 
 /* info band — 바탕 위에 바로 (안쪽 흰 박스 없음) */
 .info{margin-top:120px;padding:104px 0;background:var(--tint)}
@@ -403,7 +400,6 @@ function home(){
     ${head('PROMOTION','','홍보 영상','시즌별 공연 홍보영상을 모았습니다')}
     <div class="pslider" role="region" aria-roledescription="슬라이드" aria-label="홍보 영상"><div class="ptrack" id="ptrack">${P.map(()=>'<div class="vscreen"></div>').join('')}</div>${P.length>1?'<button class="pnav prev" id="pprev" type="button" aria-label="이전 홍보 영상">‹</button><button class="pnav next" id="pnext" type="button" aria-label="다음 홍보 영상">›</button>':''}</div>
     ${P.length>1?`<div class="pdots" role="group" aria-label="홍보 영상 넘기기">${P.map((v,i)=>`<button type="button" data-k="${i}" aria-label="${i+1}번째 홍보 영상"><i></i></button>`).join('')}</div>`:''}
-    <div class="vthumbs" id="plist"></div>
   </div></section>`:'<span id="promo"></span>'}
 
   ${pick.length?`<section class="sec" id="photos"><div class="wrap">
@@ -495,12 +491,7 @@ function home(){
   const tr=$('#ptrack');let pi=0,dg=null,dragged=false;
   function pSlide(i,play){const el=tr.children[i];el.innerHTML=vScreen(P[i],i,play,'','data-plen');
     el.querySelector('.go')?.addEventListener('click',()=>pSlide(i,true))}
-  /* 아래 목록: 지금 영상 다음 3편 (끝에 닿으면 처음부터) */
-  function drawP(){const n=Math.min(3,P.length-1),L=$('#plist');
-    L.innerHTML=Array.from({length:n},(_,k)=>(pi+1+k)%P.length).map(i=>vThumb(P[i],i,false,'','data-plen')).join('');
-    L.querySelectorAll('button').forEach(b=>b.onclick=()=>{goP(+b.dataset.v);$('.pslider').scrollIntoView({block:'center'})})}
   function pMark(i){if(i!==pi)pSlide(pi,false);pi=i;   /* 넘기면 재생 중이던 영상은 멈춤 */
-    drawP();
     $$('.pdots button').forEach(b=>b.setAttribute('aria-current',+b.dataset.k===i));
     if($('#pprev')){$('#pprev').disabled=i===0;$('#pnext').disabled=i===P.length-1}}
   function goP(i){i=Math.max(0,Math.min(P.length-1,i));tr.scrollTo({left:tr.children[i].offsetLeft,behavior:'smooth'})}
