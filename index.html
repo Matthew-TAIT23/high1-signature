@@ -74,20 +74,25 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .wcard .t .badge{background:rgba(17,17,19,.55);border:1px solid rgba(255,255,255,.4);color:#fff;padding:5px 13px;font-weight:700;backdrop-filter:blur(6px)}
 .wcard .t b{margin-top:12px;font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.045em}
 .wcard .go{margin-top:10px;font-size:14px;font-weight:700;color:rgba(255,255,255,.7);transition:color .2s}
-.wdots{display:none}
+.mdots{display:none}
 @media(hover:hover){.wcard:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(99,56,139,.35)}.wcard:hover img{transform:scale(1.04)}.wcard:hover .go{color:var(--yellow)}}
 @media(max-width:1000px) and (min-width:761px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* 모바일: 작품 캐러셀 */
+/* 모바일: 작품·영상·카드뉴스 공통 캐러셀 (가운데 카드 강조 + 점) */
 @media(max-width:760px){
-.wgrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:16px calc(50% - 140px) 44px}
-.wgrid::-webkit-scrollbar{display:none}
-.wcard{flex:0 0 280px;scroll-snap-align:center;border-radius:24px;transform:scale(.88);opacity:.55;transition:transform .35s,opacity .35s,box-shadow .35s}
-.wcard.on{transform:none;opacity:1;box-shadow:0 20px 40px rgba(99,56,139,.35)}
+.mcar{--cw:280px;display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:16px calc(50% + 20px - var(--cw)/2) 44px}
+.mcar.vid{--cw:min(300px,82vw)}
+.mcar::-webkit-scrollbar{display:none}
+.mcar>*{flex:0 0 var(--cw)!important;width:var(--cw);scroll-snap-align:center;transform:scale(.88);opacity:.55;transition:transform .35s,opacity .35s,box-shadow .35s}
+.mcar>.on{transform:none;opacity:1}
+.mcar>.vnone{flex:1 0 100%!important;transform:none;opacity:1}
+.wcard{border-radius:24px}.wcard.on,.pgrid .vscreen.on{box-shadow:0 12px 28px rgba(99,56,139,.35)}
 .wcard .t{padding:22px}.wcard .t b{font-size:24px}
-.wdots{display:flex;justify-content:center;gap:4px;margin-top:-20px}
-.wdots button{width:28px;height:28px;border:0;padding:0;background:none;display:grid;place-items:center}
-.wdots i{display:block;width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
-.wdots button[aria-current=true] i{width:22px;background:var(--yellow)}
+.body.mcar{margin-top:16px}.vthumbs.mcar{margin-top:8px}
+.mdots{display:flex;justify-content:center;gap:4px;margin-top:-20px}
+.mdots button{width:28px;height:28px;border:0;padding:0;background:none;display:grid;place-items:center}
+.mdots i{display:block;width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+.band .mdots i{background:#5A5A62}
+.mdots button[aria-current=true] i{width:22px;background:var(--yellow)!important}
 }
 /* 작품 상세 창 */
 .wd{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:32px;background:rgba(8,7,20,.6);backdrop-filter:blur(6px)}
@@ -140,10 +145,10 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .mosaic button:nth-child(2){grid-column:span 2}
 .mosaic.n1 button{grid-column:span 4;grid-row:span 2}
 .mosaic.n2 button{grid-row:span 2}
-.mosaic.n3 button:nth-child(2){grid-column:span 2}
+.mosaic.n3 button:nth-child(3){grid-column:span 2}
 .mosaic .rest{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,7,20,.6);color:#fff;font-size:28px;font-weight:800;letter-spacing:-.03em}
 .mosaic .rest small{font-size:14px;font-weight:600;opacity:.85}
-@media(max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-rows:160px}.mosaic button:nth-child(1){grid-column:span 2;grid-row:span 1;height:240px}.mosaic button:nth-child(2){grid-column:span 1}.mosaic.n4 button:nth-child(4){grid-column:span 2}}
+@media(max-width:760px){.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;grid-auto-rows:160px}.mosaic button:nth-child(1){grid-column:span 2;grid-row:span 1;height:240px}.mosaic button:nth-child(2){grid-column:span 1}.mosaic.n3 button:nth-child(3){grid-column:span 1}}
 
 /* 공연 영상 band */
 .band{margin-top:120px;padding:104px 0;background:var(--band);color:#fff}
@@ -202,10 +207,9 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .pgrid .play{width:56px;height:56px}.pgrid .play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px}
 .pgrid .chip{left:16px;top:16px;font-size:13px;padding:4px 12px}
 .pgrid .vcap{left:18px;right:18px;bottom:16px;gap:8px}.pgrid .vcap h3{font-size:20px}.pgrid .dur{font-size:12px;padding:3px 8px}
-@media(max-width:760px){.pgrid{gap:12px}.pgrid.n2{grid-template-columns:minmax(0,1fr)}.pgrid.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.pgrid.n3 .vscreen:first-child{grid-column:1/-1}.pgrid.n3 .vscreen:not(:first-child){border-radius:16px}.pgrid.n3 .vscreen:not(:first-child) .play{width:40px;height:40px}.pgrid.n3 .vscreen:not(:first-child) .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px;margin-left:4px}.pgrid.n3 .vscreen:not(:first-child) .vcap{right:8px;bottom:8px}.pgrid.n3 .vscreen:not(:first-child) .dur{font-size:11px;padding:2px 6px}}
 .vnone{padding:60px 0;text-align:center;color:#A8A8B0;grid-column:1/-1}
 @media(max-width:1000px){.vthumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.vcap h3{font-size:30px}}
-@media(max-width:760px){.band{margin-top:96px;padding:72px 0}.vscreen{margin-top:32px}.play{width:56px;height:56px}.play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px}.chip{left:14px;top:14px;font-size:12px;padding:4px 10px}.vcap{left:16px;right:16px;bottom:14px;gap:8px}.vcap h3{font-size:20px}.vcap .d{font-size:13px}.dur{font-size:12px;padding:3px 8px}.vtitle{margin-top:40px;font-size:22px}.vbar{flex-wrap:nowrap;gap:8px}.vleft{flex:none}.vsort select{min-height:44px;padding:0 36px 0 16px;font-size:15px}.vsort::after{right:15px}.vdate{flex:1}.vdate select{width:100%;min-width:0;min-height:44px;padding:0 36px 0 44px;font-size:15px}.vdate svg{left:14px;width:20px;height:20px}.vdate::after{right:16px}.vthumbs .im .row b{font-size:14px}.vthumbs .im .row i{display:none}}
+@media(max-width:760px){.band{margin-top:96px;padding:72px 0}.vscreen{margin-top:32px}.play{width:56px;height:56px}.play::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px}.chip{left:14px;top:14px;font-size:12px;padding:4px 10px}.vcap{left:16px;right:16px;bottom:14px;gap:8px}.vcap h3{font-size:20px}.vcap .d{font-size:13px}.dur{font-size:12px;padding:3px 8px}.vtitle{margin-top:40px;font-size:22px}.vbar{flex-wrap:nowrap;gap:8px}.vleft{flex:none}.vsort select{min-height:44px;padding:0 36px 0 16px;font-size:15px}.vsort::after{right:15px}.vdate{flex:1}.vdate select{width:100%;min-width:0;min-height:44px;padding:0 36px 0 44px;font-size:15px}.vdate svg{left:14px;width:20px;height:20px}.vdate::after{right:16px}.vthumbs .im .row b{font-size:14px}}
 
 /* card news */
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -364,7 +368,7 @@ const dKey=d=>{const o=dObj(d);return o?`${o.getFullYear()}-${String(o.getMonth(
 function home(){
   const s=A.site,ws=A.works,all=[...showPhotos(),...ptPhotos()];
   const scenes=ws.flatMap(w=>(w.scenes||[]).filter(x=>x.img).map(x=>({...x.img,label:w.title,name:x.label})));
-  const pickAll=[...all,...scenes],pick=pickAll.slice(0,4);
+  const pickAll=[...all,...scenes],pick=pickAll.slice(0,3);
   const AV=buildVideos(),V=AV.filter(v=>v.kind!=='promo'),P=AV.filter(v=>v.kind==='promo');
   const cards=ws.filter(w=>w.cards.length);
 
@@ -385,23 +389,23 @@ function home(){
       <p class="vtitle">영상 목록 <em id="vcount">${V.length}</em></p>
       <div class="vbar"><div class="vleft"><label class="vsort"><span class="sr">정렬</span><select id="vsort"><option value="new">최신순</option><option value="old">오래된순</option></select></label></div>
         <label class="vdate"><span class="sr">날짜 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><select id="vdate"></select></label></div>
-      <div class="vthumbs" id="vlist"></div>
+      <div class="vthumbs mcar vid" id="vlist"></div>
     </div>
   </section>`:'<span id="videos"></span>'}
 
   ${P.length?`<section class="sec psec" id="promo"><div class="wrap">
     ${head('PROMOTION','','홍보 영상','시즌별 공연 홍보영상을 모았습니다')}
-    <div class="body pgrid n${P.length}" id="pgrid">${P.map(()=>'<div class="vscreen"></div>').join('')}</div>
+    <div class="body pgrid mcar vid n${P.length}" id="pgrid">${P.map(()=>'<div class="vscreen"></div>').join('')}</div>
   </div></section>`:'<span id="promo"></span>'}
 
   ${pick.length?`<section class="sec" id="photos"><div class="wrap">
     ${head('PHOTO','','현장 사진','관객과 함께한 공연 현장의 순간을 모았습니다',`<a class="more" href="#gallery">전체 사진 ${all.length}장 보기 <span aria-hidden="true">→</span></a>`)}
-    <div class="body mosaic n${pick.length}">${pick.map((p,i)=>{const more=i===3&&pickAll.length>4;return `<button type="button" data-i="${i}" aria-label="${more?'전체 사진 보기':esc(p.label)+' 사진 크게 보기'}"><img loading="lazy" src="${url(p.src)}" alt="${esc(p.label)} 공연 현장">${more?`<span class="rest">+${all.length-3}<small>전체 보기</small></span>`:''}</button>`}).join('')}</div>
+    <div class="body mosaic n${pick.length}">${pick.map((p,i)=>{const more=i===2&&pickAll.length>3;return `<button type="button" data-i="${i}" aria-label="${more?'전체 사진 보기':esc(p.label)+' 사진 크게 보기'}"><img loading="lazy" src="${url(p.src)}" alt="${esc(p.label)} 공연 현장">${more?`<span class="rest">+${all.length-2}<small>전체 보기</small></span>`:''}</button>`}).join('')}</div>
   </div></section>`:'<span id="photos"></span>'}
 
   ${cards.length?`<section class="sec" id="cards"><div class="wrap">
     ${head('CARD NEWS','','카드뉴스','작품의 이야기와 관람 포인트를 카드 한 장 한 장에 담았습니다')}
-    <div class="body cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"></figure><span class="ct"><b>${esc(w.title)}</b><span class="cs">${w.cards.length}장</span></span></button>`).join('')}</div>
+    <div class="body cgrid mcar" id="cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"></figure><span class="ct"><b>${esc(w.title)}</b><span class="cs">${w.cards.length}장</span></span></button>`).join('')}</div>
   </div></section>`:'<span id="cards"></span>'}
 
   <section class="info" id="info"><div class="wrap">
@@ -418,7 +422,7 @@ function home(){
   /* 작품 */
   const order=ws.map((w,i)=>[w,i]).sort((x,y)=>skey(y[0].season)-skey(x[0].season)||x[1]-y[1]).map(x=>x[0]);
   const tm=w=>w.times.map(t=>esc(`${t.days} ${t.time.replace(/\s*~\s*/,' – ')}`)).join('<br>');
-  $('#works-list').innerHTML=`<div class="wgrid" id="wgrid">`+order.map(w=>{const img=w.cover||w.info;
+  $('#works-list').innerHTML=`<div class="wgrid mcar" id="wgrid">`+order.map(w=>{const img=w.cover||w.info;
     return `<button class="wcard" type="button" data-w="${esc(w.id)}" aria-label="${esc(w.season)} ${esc(w.title)} 자세히 보기">${img?`<img loading="lazy" src="${url(img.src)}" alt="">`:''}<span class="t"><span class="badge">${esc(w.season)}</span><b>${esc(w.title)}</b><span class="go">자세히 보기 →</span></span></button>`}).join('')+`</div>`;
   function openWork(w){const img=w.info||w.cover;
     $('#wd-body').innerHTML=`<div class="wd-main">${img?`<img src="${url(img.src)}" alt="${esc(w.title)} 대표 이미지">`:'<span></span>'}
@@ -430,16 +434,20 @@ function home(){
     el.querySelector('[data-act=play]')?.addEventListener('click',()=>{const k=V.findIndex(v=>v.work===w.id);if(k<0)return;closeAll();vd='';drawDates();drawList();pickV(k,true);$('#videos').scrollIntoView()});
     $('#wd .wd-panel').scrollTop=0;open($('#wd'))}
   $$('.wcard').forEach(b=>b.onclick=()=>openWork(ws.find(x=>x.id===b.dataset.w)));
-  /* 모바일 캐러셀: 가운데 카드 강조 + 점 */
-  const wg=$('#wgrid'),wc=$$('.wcard');
-  wg.insertAdjacentHTML('afterend',`<div class="wdots" role="group" aria-label="작품 넘기기">${wc.map((c,k)=>`<button type="button" data-k="${k}" aria-label="${k+1}번째 작품 보기"><i></i></button>`).join('')}</div>`);
-  const wdots=$$('.wdots button');
-  const wCenter=()=>{const r=wg.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
-    wc.forEach((c,k)=>{const cr=c.getBoundingClientRect(),d=Math.abs(cr.left+cr.width/2-mid);if(d<bd){bd=d;best=k}});
-    wc.forEach((c,k)=>c.classList.toggle('on',k===best));wdots.forEach((b,k)=>b.setAttribute('aria-current',k===best))};
-  let wtk=0;wg.addEventListener('scroll',()=>{cancelAnimationFrame(wtk);wtk=requestAnimationFrame(wCenter)},{passive:true});
-  addEventListener('resize',wCenter);wCenter();
-  wdots.forEach(b=>b.onclick=()=>{const c=wc[+b.dataset.k];wg.scrollTo({left:c.offsetLeft-(wg.clientWidth-c.offsetWidth)/2,behavior:'smooth'})});
+  /* 모바일 캐러셀 (작품·영상·카드뉴스 공통): 가운데 카드 강조 + 점. 목록이 바뀌면 돌려준 함수를 다시 부름 */
+  function carousel(tr,label,onMove){if(!tr)return()=>{};
+    const box=document.createElement('div');box.className='mdots';box.setAttribute('role','group');box.setAttribute('aria-label',label+' 넘기기');tr.after(box);
+    let cur=0,tk=0;const items=()=>[...tr.children].filter(c=>!c.matches('.vnone'));
+    const center=e=>{const cs=items(),r=tr.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
+      cs.forEach((c,k)=>{const cr=c.getBoundingClientRect(),d=Math.abs(cr.left+cr.width/2-mid);if(d<bd){bd=d;best=k}});
+      cs.forEach((c,k)=>c.classList.toggle('on',k===best));[...box.children].forEach((b,k)=>b.setAttribute('aria-current',k===best));
+      if(best!==cur){cur=best;if(e==='scroll'&&onMove)onMove(best)}};
+    const go=(k,how)=>{const c=items()[k];if(c)tr.scrollTo({left:c.offsetLeft-items()[0].offsetLeft,behavior:how||'smooth'})};
+    const build=k=>{const cs=items();box.innerHTML=cs.length>1?cs.map((c,i)=>`<button type="button" aria-label="${i+1}번째 ${label} 보기"><i></i></button>`).join(''):'';
+      [...box.children].forEach((b,i)=>b.onclick=()=>go(i));go(Math.max(0,k||0),'instant');center()};
+    tr.addEventListener('scroll',()=>{cancelAnimationFrame(tk);tk=requestAnimationFrame(()=>center('scroll'))},{passive:true});
+    addEventListener('resize',center);build(0);return build}
+  carousel($('#wgrid'),'작품');carousel($('#cgrid'),'카드뉴스');
 
   /* 영상 화면·목록 공통 마크업 (d: 날짜 글자, lk: 길이 표시 속성) */
   /* coverText: 표지 그림에 제목·시즌이 이미 들어 있으면 화면 위 제목·시즌 글자는 생략 */
@@ -449,7 +457,7 @@ function home(){
     return `<button type="button" data-v="${i}" aria-current="${cur}" aria-label="${esc(v.title)} ${esc(d)} 영상"><span class="im">${cv?`<img loading="lazy" src="${cv}" alt="">`:''}<span class="sh"></span>${v.season?`<span class="sc">${esc(half(v.season))}</span>`:''}<span class="row"><b>${esc(v.title)}</b>${d?`<i>${esc(d)}</i>`:''}<span ${lk}="${i}">${v.video?esc(v.length||'--:--'):'준비 중'}</span></span></span></button>`};
 
   /* 공연 영상 (날짜별) */
-  let vd='',vs='new',vi=0;
+  let vd='',vs='new',vi=0;const vCar=carousel($('#vlist'),'공연 영상');
   const curSe=ws[current(ws)]?.season;
   vi=V.findIndex(v=>v.video&&v.season===curSe);if(vi<0)vi=Math.max(0,V.findIndex(v=>v.video));
   if(V.some(v=>v.date))vi=Math.max(0,V.findIndex(v=>v.video));
@@ -471,7 +479,8 @@ function home(){
   function drawList(){const L=$('#vlist');if(!L)return;const vis=visible(),shown=vd?vis:vis.slice(0,4);
     $('#vcount').textContent=vis.length;
     L.innerHTML=shown.length?shown.map(([v,i])=>vThumb(v,i,i===vi,vDate(v),'data-len')).join(''):'<p class="vnone">선택한 날짜에 등록된 영상이 없습니다.</p>';
-    L.querySelectorAll('button').forEach(b=>b.onclick=()=>{pickV(+b.dataset.v,false);$('#vscreen').scrollIntoView({block:'center'})})}
+    L.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{pickV(+b.dataset.v,false);vCar(k);$('#vscreen').scrollIntoView({block:'center'})});
+    vCar(shown.findIndex(([,i])=>i===vi))}
   $('#vdate')?.addEventListener('change',e=>{vd=e.target.value;drawList();const vis=visible();if(vis.length)pickV(vis.some(([,i])=>i===vi)?vi:vis[0][1],false)});
   function pickV(i,play){vi=i;const v=V[i],sc=$('#vscreen');if(!sc)return;
     sc.innerHTML=vScreen(v,i,play,vDate(v)+(v.time?' '+v.time:''),'data-len');
@@ -484,7 +493,8 @@ function home(){
   const pg=$('#pgrid');let pp=-1;
   function pDraw(i,play){const el=pg.children[i];el.innerHTML=vScreen(P[i],i,play,'','data-plen');
     el.querySelector('.go')?.addEventListener('click',()=>{if(pp>=0&&pp!==i)pDraw(pp,false);pp=i;pDraw(i,true)})}
-  if(pg)P.forEach((v,i)=>pDraw(i,false));
+  if(pg){P.forEach((v,i)=>pDraw(i,false));
+    carousel(pg,'홍보 영상',k=>{if(pp>=0&&pp!==k&&!document.fullscreenElement){pDraw(pp,false);pp=-1}})}   /* 넘기면 재생 중이던 영상은 멈춤 */
 
   /* 길이 정보가 없는 영상 파일은 브라우저에서 길이를 읽어 채움 */
   const fmtLen=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')};
