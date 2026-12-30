@@ -244,10 +244,11 @@ footer p{margin-top:10px;font-size:14px;color:var(--mute)}
 
 /* 영상 줄 오른쪽 아래 화살표, 전체 영상 제목, 정렬·날짜 버튼 */
 .vleft{display:flex;align-items:center;gap:10px}
-.vall a{display:inline-flex;align-items:center;gap:8px;min-height:46px;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;text-decoration:none}
-.vall em{font-style:normal}
-.vall a::after{content:"";width:11px;height:11px;margin-left:2px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);transition:transform .2s}
-.vall a:hover::after{transform:translateX(4px) rotate(45deg)}
+.vall{display:flex;align-items:baseline;gap:16px;white-space:nowrap}
+.vall h3{font-size:22px;font-weight:800;letter-spacing:-.04em;color:#fff}
+.vall a{display:inline-flex;align-items:center;gap:8px;min-height:46px;color:#C9C9D0;font-size:16px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+.vall a::after{content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.vall a:hover{color:#fff}.vall a:hover::after{transform:translateX(4px) rotate(45deg)}
 .vbar{margin-top:56px}
 .vdate{min-height:46px;padding:0 48px 0 52px;border-radius:999px;border:1px solid #6A6A72}
 .vlab{color:#fff;font-size:17px;font-weight:700;white-space:nowrap}
@@ -260,9 +261,9 @@ footer p{margin-top:10px;font-size:14px;color:var(--mute)}
 .varr.r::after{transform:translate(-70%,-50%) rotate(45deg)}
 .varr:hover{background:var(--yellow)}.varr:hover::after{border-color:#111113}
 @media(max-width:760px){.vnav{display:none}.films .vthumbs{grid-template-columns:1fr}
-.vbar{gap:10px;margin-top:36px}.vall a{min-height:44px;gap:6px;font-size:21px}.vall a::after{width:8px;height:8px}
+.vbar{gap:10px;margin-top:36px}.vall{gap:10px}.vall h3{font-size:18px}.vall a{min-height:44px;gap:6px;font-size:14px}
 .vdate{flex:none;min-height:44px;padding:0 34px 0 16px}.vdate svg{display:none}.vlab{font-size:14px}}
-@media(max-width:350px){.vall a{font-size:18px}.vdate{padding:0 28px 0 12px}.vdate::after{right:12px}.vlab{font-size:13px}}
+@media(max-width:350px){.vall{gap:8px}.vall h3{font-size:16px}.vall a{font-size:13px}.vdate{padding:0 28px 0 12px}.vdate::after{right:12px}.vlab{font-size:13px}}
 .gtop h1 em{font-style:normal}
 .films{padding-bottom:120px}.films h2{margin-top:48px;font-size:24px;font-weight:800;letter-spacing:-.03em}.films h2 small{margin-left:6px;font-size:16px;font-weight:700;opacity:.6}.films .vthumbs{margin-top:16px}
 /* gallery page */
@@ -415,7 +416,7 @@ function home(){
   ${V.length?`<section class="band" id="videos">
     <div class="wrap">${head('PERFORMANCE FILM','','공연 영상','LED 월 위의 무대를 공연 날짜별로 다시 만나보세요')}
       <div class="vscreen" id="vscreen"></div>
-      <div class="vbar"><h3 class="vall"><a href="#films" aria-label="전체 영상 ${V.length}편 보기">전체 영상 <em>${V.length}</em></a></h3>
+      <div class="vbar"><div class="vall"><h3>영상 목록</h3><a href="#films" aria-label="영상 ${V.length}편 전체 보기">전체 보기</a></div>
         <label class="vdate"><span class="sr">정렬과 날짜 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="vlab" id="vlab" aria-hidden="true"></span><select id="vdate"></select></label></div>
       <div class="vline"><div class="vthumbs mcar vid" id="vlist"></div></div>
       ${V.length>4?'<div class="vnav"><button class="varr l" type="button" id="vprev" aria-label="이전 영상"></button><button class="varr r" type="button" id="vnext" aria-label="다음 영상"></button></div>':''}
