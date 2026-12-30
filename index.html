@@ -412,7 +412,7 @@ function home(){
     <div class="wrap">${head('PERFORMANCE FILM','','공연 영상','LED 월 위의 무대를 공연 날짜별로 다시 만나보세요')}
       <div class="vscreen" id="vscreen"></div>
       <p class="vtitle">영상 목록 <em>${V.length}</em></p>
-      <div class="vbar"><div class="vleft"><label class="vsort"><span class="sr">정렬</span><select id="vsort"><option value="new">최신순</option><option value="old">오래된순</option></select></label><a class="vall" href="#films" aria-label="전체 영상 ${V.length}편 보기"><span class="lg">전체 영상 ${V.length}편 보기 →</span><span class="sm">전체보기</span></a></div>
+      <div class="vbar"><div class="vleft"><a class="vall" href="#films" aria-label="전체 영상 ${V.length}편 보기"><span class="lg">전체 영상 ${V.length}편 보기</span><span class="sm">전체보기</span></a><label class="vsort"><span class="sr">정렬</span><select id="vsort"><option value="new">최신순</option><option value="old">오래된순</option></select></label></div>
         <label class="vdate"><span class="sr">날짜 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><select id="vdate"></select></label></div>
       <div class="vline"><div class="vthumbs mcar vid" id="vlist"></div></div>
       ${V.length>1?'<div class="vnav"><button class="varr l" type="button" id="vprev" aria-label="이전 영상"></button><button class="varr r" type="button" id="vnext" aria-label="다음 영상"></button></div>':''}
