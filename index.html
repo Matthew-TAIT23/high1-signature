@@ -245,12 +245,12 @@ footer p{margin-top:10px;font-size:14px;color:var(--mute)}
 /* 영상 줄 오른쪽 아래 화살표, 전체 영상 제목, 정렬·날짜 버튼 */
 .vleft{display:flex;align-items:center;gap:10px}
 .vall a{display:inline-flex;align-items:center;gap:8px;min-height:46px;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;text-decoration:none}
-.vall em{font-style:normal;color:#A6A6AE}
+.vall em{font-style:normal}
 .vall a::after{content:"";width:11px;height:11px;margin-left:2px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);transition:transform .2s}
 .vall a:hover::after{transform:translateX(4px) rotate(45deg)}
 .vbar{margin-top:56px}
 .vdate{min-height:46px;padding:0 48px 0 52px;border-radius:999px;border:1px solid #6A6A72}
-.vlab{color:#fff;font-size:17px;font-weight:700;white-space:nowrap}.vlab b{font-weight:700}.vlab b::after{content:"";display:inline-block;width:1px;height:14px;margin:0 12px;background:#6A6A72;vertical-align:-1px}
+.vlab{color:#fff;font-size:17px;font-weight:700;white-space:nowrap}
 .vdate select{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0}
 .vdate:focus-within{outline:2px solid #fff;outline-offset:2px}
 .vnav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
@@ -261,9 +261,9 @@ footer p{margin-top:10px;font-size:14px;color:var(--mute)}
 .varr:hover{background:var(--yellow)}.varr:hover::after{border-color:#111113}
 @media(max-width:760px){.vnav{display:none}.films .vthumbs{grid-template-columns:1fr}
 .vbar{gap:10px;margin-top:36px}.vall a{min-height:44px;gap:6px;font-size:21px}.vall a::after{width:8px;height:8px}
-.vdate{flex:none;min-height:44px;padding:0 34px 0 16px}.vdate svg{display:none}.vlab{font-size:14px}.vlab b::after{height:11px;margin:0 8px}}
-@media(max-width:350px){.vall a{font-size:18px}.vdate{padding:0 28px 0 12px}.vdate::after{right:12px}.vlab{font-size:13px}.vlab b::after{margin:0 6px}}
-.gtop h1 em{font-style:normal;color:var(--mute)}
+.vdate{flex:none;min-height:44px;padding:0 34px 0 16px}.vdate svg{display:none}.vlab{font-size:14px}}
+@media(max-width:350px){.vall a{font-size:18px}.vdate{padding:0 28px 0 12px}.vdate::after{right:12px}.vlab{font-size:13px}}
+.gtop h1 em{font-style:normal}
 .films{padding-bottom:120px}.films h2{margin-top:48px;font-size:24px;font-weight:800;letter-spacing:-.03em}.films h2 small{margin-left:6px;font-size:16px;font-weight:700;opacity:.6}.films .vthumbs{margin-top:16px}
 /* gallery page */
 .gtop{padding-top:48px;text-align:center}
@@ -490,7 +490,7 @@ function home(){
   const vDate=v=>dDot(v.date)||'날짜 미정';
   const vBusy=()=>{const p=$('#vscreen')?.querySelector('video,iframe');return !!p&&!p.ended};
   const vCar=carousel($('#vlist'),'공연 영상',k=>{if(mq.matches){front=k;syncDate();if(!vBusy())pickV(vOrd()[front],false)}});
-  function syncDate(){const s=$('#vdate'),v=V[vOrd()[front]];if(s&&v){s.value=dKey(v.date);$('#vlab').innerHTML=`<b>${vs==='old'?'오래된순':'최신순'}</b>${vDay(v.date)}`}}
+  function syncDate(){const s=$('#vdate'),v=V[vOrd()[front]];if(s&&v){s.value=dKey(v.date);$('#vlab').textContent=vDay(v.date);[['new','최신순'],['old','오래된순']].forEach(([k,n])=>s.querySelector(`option[value=${k}]`).textContent=(vs===k?'✓ ':'')+n)}}
   const vDay=d=>mq.matches?dLong(d).replace(/월 /,'.').replace('일',''):dLong(d);
   function drawDates(){const sel=$('#vdate');if(!sel)return;
     const days={};V.forEach(v=>{const k=dKey(v.date);if(k)days[k]=(days[k]||0)+1});
