@@ -218,6 +218,7 @@ header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
 .cn img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .cn:hover img{transform:scale(1.03)}
 .cn b{display:block;margin-top:14px;font-size:17px;font-weight:700}
+.cn .cc{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(17,17,19,.78);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:13px;font-weight:700;line-height:1.4}.cn .cc svg{width:14px;height:14px}
 .cn .ct{display:flex;align-items:center;gap:8px;margin-top:14px}
 .cn .ct b{margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cn .cs{flex:none;margin-left:auto;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink2);font-size:13px;font-weight:700}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -405,7 +406,7 @@ function home(){
 
   ${cards.length?`<section class="sec" id="cards"><div class="wrap">
     ${head('CARD NEWS','','카드뉴스','작품의 이야기와 관람 포인트를 카드 한 장 한 장에 담았습니다')}
-    <div class="body cgrid mcar" id="cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"></figure><span class="ct"><b>${esc(w.title)}</b><span class="cs">${w.cards.length}장</span></span></button>`).join('')}</div>
+    <div class="body cgrid mcar" id="cgrid">${cards.map(w=>`<button class="cn" type="button" data-w="${esc(w.id)}"><figure><img loading="lazy" src="${url(w.cards[0].thumb||w.cards[0].src)}" alt="${esc(w.title)} 카드뉴스 표지"><span class="cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V16" stroke-linecap="round"/></svg>${w.cards.length}장</span></figure><span class="ct"><b>${esc(w.title)}</b>${w.season?`<span class="cs">${esc(half(w.season))}</span>`:''}</span></button>`).join('')}</div>
   </div></section>`:'<span id="cards"></span>'}
 
   <section class="info" id="info"><div class="wrap">
