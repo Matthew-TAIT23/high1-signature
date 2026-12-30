@@ -243,11 +243,17 @@ footer{padding:56px 0 48px;text-align:center}
 footer .logo{height:36px;display:inline-block}
 footer p{margin-top:10px;font-size:14px;color:var(--mute)}
 
-/* 영상 줄 오른쪽 아래 화살표, 보기 방식 탭 */
+/* 영상 줄 오른쪽 아래 화살표, 전체 영상 제목, 정렬·날짜 버튼 */
 .vleft{display:flex;align-items:center;gap:10px}
-.vtabs{display:flex;gap:28px;margin-top:56px;border-bottom:1px solid #3A3A3E}
-.vtabs>*{padding:0 2px 14px;margin-bottom:-1px;border-bottom:3px solid transparent;color:#9A9AA2;font-size:26px;font-weight:800;letter-spacing:-.04em;text-decoration:none;transition:color .2s}
-.vtabs>[aria-current]{color:#fff;border-color:var(--yellow)}.vtabs a:hover{color:#fff}.vtabs em{font-style:normal;color:var(--yellow)}
+.vall a{display:inline-flex;align-items:center;gap:8px;min-height:46px;color:#fff;font-size:28px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;text-decoration:none}
+.vall em{font-style:normal;color:var(--yellow)}
+.vall a::after{content:"";width:11px;height:11px;margin-left:2px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.vall a:hover{color:var(--yellow)}.vall a:hover::after{transform:translateX(4px) rotate(45deg)}
+.vbar{margin-top:56px}
+.vdate{min-height:46px;padding:0 48px 0 52px;border-radius:999px;border:2px solid var(--yellow)}
+.vlab{color:#fff;font-size:17px;font-weight:700;white-space:nowrap}.vlab b{color:var(--yellow);font-weight:800}.vlab b::after{content:"";display:inline-block;width:1px;height:14px;margin:0 12px;background:#6A6A72;vertical-align:-1px}
+.vdate select{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0}
+.vdate:focus-within{outline:3px solid rgba(255,196,46,.45);outline-offset:2px}
 .vnav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 .varr{position:relative;flex:none;width:44px;height:44px;padding:0;border-radius:999px;border:0;background:#3A3A3E;cursor:pointer}
 .varr::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:3px solid #fff;border-right:3px solid #fff}
@@ -255,11 +261,9 @@ footer p{margin-top:10px;font-size:14px;color:var(--mute)}
 .varr.r::after{transform:translate(-70%,-50%) rotate(45deg)}
 .varr:hover{background:var(--yellow)}.varr:hover::after{border-color:#111113}
 @media(max-width:760px){.vnav{display:none}.films .vthumbs{grid-template-columns:1fr}
-/* 정렬·날짜를 한 줄로 */
-.vbar{gap:6px}.vleft{gap:6px;flex-wrap:nowrap}.vsort select{padding:0 27px 0 14px;font-size:14px}.vsort::after{right:13px}
-.vtabs{gap:0;margin-top:36px}.vtabs>*{flex:1;padding:8px 2px 12px;font-size:19px;text-align:center}
-.vdate{min-width:0}.vdate svg{display:none}.vdate select{padding:0 26px 0 14px;font-size:14px;text-overflow:ellipsis}.vdate::after{right:13px}}
-@media(max-width:350px){.vsort select{padding:0 22px 0 11px;font-size:13px}.vsort::after{right:10px}.vdate select{padding:0 20px 0 10px;font-size:13px}.vdate::after{right:10px}}
+.vbar{gap:10px;margin-top:36px}.vall a{min-height:44px;gap:6px;font-size:21px}.vall a::after{width:8px;height:8px}
+.vdate{flex:none;min-height:44px;padding:0 34px 0 16px}.vdate svg{display:none}.vlab{font-size:14px}.vlab b::after{height:11px;margin:0 8px}}
+@media(max-width:350px){.vall a{font-size:18px}.vdate{padding:0 28px 0 12px}.vdate::after{right:12px}.vlab{font-size:13px}.vlab b::after{margin:0 6px}}
 .gtop h1 em{font-style:normal;color:var(--yellow)}
 .films{padding-bottom:120px}.films h2{margin-top:48px;font-size:24px;font-weight:800;letter-spacing:-.03em}.films h2 small{margin-left:6px;font-size:16px;font-weight:700;opacity:.6}.films .vthumbs{margin-top:16px}
 /* gallery page */
@@ -412,11 +416,10 @@ function home(){
   ${V.length?`<section class="band" id="videos">
     <div class="wrap">${head('PERFORMANCE FILM','','공연 영상','LED 월 위의 무대를 공연 날짜별로 다시 만나보세요')}
       <div class="vscreen" id="vscreen"></div>
-      <nav class="vtabs" aria-label="영상 보기 방식"><span aria-current="true">날짜별 보기</span><a href="#films" aria-label="전체 영상 ${V.length}편 보기">전체 영상 <em>${V.length}</em></a></nav>
-      <div class="vbar"><div class="vleft"><label class="vsort"><span class="sr">정렬</span><select id="vsort"><option value="new">최신순</option><option value="old">오래된순</option></select></label></div>
-        <label class="vdate"><span class="sr">날짜 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><select id="vdate"></select></label></div>
+      <div class="vbar"><h3 class="vall"><a href="#films" aria-label="전체 영상 ${V.length}편 보기">전체 영상 <em>${V.length}</em></a></h3>
+        <label class="vdate"><span class="sr">정렬과 날짜 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="vlab" id="vlab" aria-hidden="true"></span><select id="vdate"></select></label></div>
       <div class="vline"><div class="vthumbs mcar vid" id="vlist"></div></div>
-      ${V.length>1?'<div class="vnav"><button class="varr l" type="button" id="vprev" aria-label="이전 영상"></button><button class="varr r" type="button" id="vnext" aria-label="다음 영상"></button></div>':''}
+      ${V.length>4?'<div class="vnav"><button class="varr l" type="button" id="vprev" aria-label="이전 영상"></button><button class="varr r" type="button" id="vnext" aria-label="다음 영상"></button></div>':''}
     </div>
   </section>`:'<span id="videos"></span>'}
 
@@ -488,12 +491,13 @@ function home(){
   const vDate=v=>dDot(v.date)||'날짜 미정';
   const vBusy=()=>{const p=$('#vscreen')?.querySelector('video,iframe');return !!p&&!p.ended};
   const vCar=carousel($('#vlist'),'공연 영상',k=>{if(mq.matches){front=k;syncDate();if(!vBusy())pickV(vOrd()[front],false)}});
-  function syncDate(){const s=$('#vdate'),v=V[vOrd()[front]];if(s&&v)s.value=dKey(v.date)}
+  function syncDate(){const s=$('#vdate'),v=V[vOrd()[front]];if(s&&v){s.value=dKey(v.date);$('#vlab').innerHTML=`<b>${vs==='old'?'오래된순':'최신순'}</b>${vDay(v.date)}`}}
+  const vDay=d=>mq.matches?dLong(d).replace(/월 /,'.').replace('일',''):dLong(d);
   function drawDates(){const sel=$('#vdate');if(!sel)return;
     const days={};V.forEach(v=>{const k=dKey(v.date);if(k)days[k]=(days[k]||0)+1});
     const keys=Object.keys(days).sort().reverse(),months={};keys.forEach(k=>{const m=k.slice(0,7);(months[m]=months[m]||[]).push(k)});
     sel.closest('.vdate').hidden=!keys.length;
-    sel.innerHTML=Object.keys(months).sort().reverse().map(m=>`<optgroup label="${+m.slice(0,4)}년 ${+m.slice(5)}월">${months[m].map(k=>`<option value="${k}">${mq.matches?dLong(k).replace(/월 /,'.').replace('일',''):dLong(k)} · ${days[k]}편</option>`).join('')}</optgroup>`).join('')}
+    sel.innerHTML=`<optgroup label="정렬"><option value="new">최신순</option><option value="old">오래된순</option></optgroup>`+Object.keys(months).sort().reverse().map(m=>`<optgroup label="${+m.slice(0,4)}년 ${+m.slice(5)}월">${months[m].map(k=>`<option value="${k}">${dLong(k)} · ${days[k]}편</option>`).join('')}</optgroup>`).join('')}
   function drawList(dir){const L=$('#vlist');if(!L)return;const o=vOrd(),n=o.length;
     const shown=mq.matches?o:Array.from({length:Math.min(VN,n)},(_,k)=>o[(front+k)%n]);
     L.innerHTML=shown.map(i=>vThumb(V[i],i,i===vi,vDate(V[i]),'data-len')).join('');
@@ -506,8 +510,9 @@ function home(){
     sc.innerHTML=vScreen(v,i,play,vDate(v)+(v.time?' '+v.time:''),'data-len');
     sc.querySelector('.go')?.addEventListener('click',()=>pickV(i,true));
     $$('#vlist button').forEach(b=>b.setAttribute('aria-current',+b.dataset.v===i))}
-  $('#vdate')?.addEventListener('change',e=>{const i=vOrd().find(i=>dKey(V[i].date)===e.target.value);if(i===undefined)return;toFront(i,1);pickV(i,false)});
-  $('#vsort')?.addEventListener('change',e=>{vs=e.target.value;front=0;drawList(1);if(!vBusy())pickV(vOrd()[0],false)});
+  $('#vdate')?.addEventListener('change',e=>{const val=e.target.value;
+    if(val==='new'||val==='old'){vs=val;front=0;drawList(1);if(!vBusy())pickV(vOrd()[0],false);return}
+    const i=vOrd().find(i=>dKey(V[i].date)===e.target.value);if(i===undefined)return;toFront(i,1);pickV(i,false)});
   if($('#vprev')){$('#vprev').onclick=()=>vStep(-1);$('#vnext').onclick=()=>vStep(1)}
   mq.onchange=()=>{if($('#vlist')){drawDates();drawList()}};
   if(V.length){const w=wantV;wantV=-1;drawDates();vi=V[w]?w:0;toFront(vi);pickV(vi,!!V[w])}
