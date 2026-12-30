@@ -45,7 +45,7 @@
    "name": "keyvisual.jpg"
   }
  },
- "updated": "2026-12-18 18:35",
+ "updated": "2026-12-30 11:31",
  "works": [
   {
    "id": "w-1",
@@ -363,7 +363,7 @@
      "name": "현장_01.jpg",
      "kind": "show",
      "work": "w-3",
-     "original": "works/3_조선의 비트/photos/현장_01.jpg"
+     "original": "photos/KakaoTalk_20261214_162713839_03.jpg"
     }
    ],
    "cards": [
@@ -485,7 +485,7 @@
    "h": 600,
    "name": "01.jpg",
    "kind": "show",
-   "original": "photos/01.jpg"
+   "original": "photos/KakaoTalk_20261214_162713839_02.jpg"
   },
   {
    "thumb": "thumbs/ca59df43fdb3.jpg",
@@ -494,7 +494,7 @@
    "h": 600,
    "name": "02.jpg",
    "kind": "show",
-   "original": "photos/02.jpg"
+   "original": "photos/KakaoTalk_20261214_162713839_01.jpg"
   },
   {
    "thumb": "thumbs/ddbfa71b8812.jpg",
@@ -503,7 +503,7 @@
    "h": 600,
    "name": "03.jpg",
    "kind": "show",
-   "original": "photos/03.jpg"
+   "original": "photos/KakaoTalk_20261213_203012317_02.jpg"
   },
   {
    "thumb": "thumbs/83343cef2e53.jpg",
@@ -584,7 +584,7 @@
    "h": 479,
    "name": "12.jpg",
    "kind": "show",
-   "original": "photos/12.jpg"
+   "original": "photos/스크린샷 2026-10-24 191026.png"
   },
   {
    "thumb": "thumbs/1c0d5440ed04.jpg",
@@ -593,7 +593,7 @@
    "h": 479,
    "name": "13.jpg",
    "kind": "show",
-   "original": "photos/13.jpg"
+   "original": "photos/스크린샷 2026-10-24 191120.png"
   },
   {
    "thumb": "thumbs/a34e72ccf46d.jpg",
@@ -620,7 +620,7 @@
    "h": 479,
    "name": "16.jpg",
    "kind": "show",
-   "original": "photos/16.jpg"
+   "original": "photos/스크린샷 2026-10-24 191612.png"
   },
   {
    "thumb": "thumbs/579a88f162d9.jpg",
@@ -629,7 +629,7 @@
    "h": 478,
    "name": "17.jpg",
    "kind": "show",
-   "original": "photos/17.jpg"
+   "original": "photos/스크린샷 2026-10-24 191619.png"
   },
   {
    "thumb": "thumbs/a76407bc526e.jpg",
@@ -638,7 +638,7 @@
    "h": 477,
    "name": "18.jpg",
    "kind": "show",
-   "original": "photos/18.jpg"
+   "original": "photos/스크린샷 2026-10-24 191858.png"
   },
   {
    "thumb": "thumbs/1ea746f57bd3.jpg",
@@ -656,7 +656,7 @@
    "h": 479,
    "name": "20.jpg",
    "kind": "show",
-   "original": "photos/20.jpg"
+   "original": "photos/스크린샷 2026-10-24 191909.png"
   },
   {
    "thumb": "thumbs/a0e4575f444a.jpg",
@@ -665,7 +665,7 @@
    "h": 479,
    "name": "21.jpg",
    "kind": "show",
-   "original": "photos/21.jpg"
+   "original": "photos/스크린샷 2026-10-24 191915.png"
   },
   {
    "thumb": "thumbs/fb15943c9b0a.jpg",
@@ -693,6 +693,330 @@
    "name": "24.jpg",
    "kind": "show",
    "original": "photos/24.jpg"
+  },
+  {
+   "thumb": "thumbs/e9f4b68b98ec.jpg",
+   "src": "web/e9f4b68b98ec.jpg",
+   "w": 800,
+   "h": 450,
+   "name": "LED 기둥 사이의 라이브 공연-1.png",
+   "kind": "show",
+   "original": "photos/LED 기둥 사이의 라이브 공연-1.png"
+  },
+  {
+   "thumb": "thumbs/80538e664410.jpg",
+   "src": "web/80538e664410.jpg",
+   "w": 800,
+   "h": 449,
+   "name": "LED 무대 위 네 배우-6.png",
+   "kind": "show",
+   "original": "photos/LED 무대 위 네 배우-6.png"
+  },
+  {
+   "thumb": "thumbs/a05cd1e5b7a9.jpg",
+   "src": "web/a05cd1e5b7a9.jpg",
+   "w": 800,
+   "h": 449,
+   "name": "LED 무대 위 세 배우-3.png",
+   "kind": "show",
+   "original": "photos/LED 무대 위 세 배우-3.png"
+  },
+  {
+   "thumb": "thumbs/47710902b296.jpg",
+   "src": "web/47710902b296.jpg",
+   "w": 800,
+   "h": 449,
+   "name": "LED 무대의 한국 라이브 공연-5.png",
+   "kind": "show",
+   "original": "photos/LED 무대의 한국 라이브 공연-5.png"
+  },
+  {
+   "thumb": "thumbs/189efb381ad8.jpg",
+   "src": "web/189efb381ad8.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8693.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8693.JPG"
+  },
+  {
+   "thumb": "thumbs/2435460bb194.jpg",
+   "src": "web/2435460bb194.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8710.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8710.JPG"
+  },
+  {
+   "thumb": "thumbs/cf914296a8d6.jpg",
+   "src": "web/cf914296a8d6.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8718.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8718.JPG"
+  },
+  {
+   "thumb": "thumbs/65072dbf1c3b.jpg",
+   "src": "web/65072dbf1c3b.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8722.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8722.JPG"
+  },
+  {
+   "thumb": "thumbs/f6b2824f72e3.jpg",
+   "src": "web/f6b2824f72e3.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8725.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8725.JPG"
+  },
+  {
+   "thumb": "thumbs/b2c776c89f04.jpg",
+   "src": "web/b2c776c89f04.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8727.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8727.JPG"
+  },
+  {
+   "thumb": "thumbs/7c51441f3b64.jpg",
+   "src": "web/7c51441f3b64.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8736.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8736.JPG"
+  },
+  {
+   "thumb": "thumbs/d178b9f2f493.jpg",
+   "src": "web/d178b9f2f493.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8742.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8742.JPG"
+  },
+  {
+   "thumb": "thumbs/ac801d8a60da.jpg",
+   "src": "web/ac801d8a60da.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8745.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8745.JPG"
+  },
+  {
+   "thumb": "thumbs/8bb850236b28.jpg",
+   "src": "web/8bb850236b28.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8748.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8748.JPG"
+  },
+  {
+   "thumb": "thumbs/15a363ca611b.jpg",
+   "src": "web/15a363ca611b.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8751.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8751.JPG"
+  },
+  {
+   "thumb": "thumbs/cd230c2d8bce.jpg",
+   "src": "web/cd230c2d8bce.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8754.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8754.JPG"
+  },
+  {
+   "thumb": "thumbs/92729ebac78e.jpg",
+   "src": "web/92729ebac78e.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8758.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8758.JPG"
+  },
+  {
+   "thumb": "thumbs/55feb7aa428f.jpg",
+   "src": "web/55feb7aa428f.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8762.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8762.JPG"
+  },
+  {
+   "thumb": "thumbs/d533fcfc0591.jpg",
+   "src": "web/d533fcfc0591.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8764.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8764.JPG"
+  },
+  {
+   "thumb": "thumbs/a6cc201e3076.jpg",
+   "src": "web/a6cc201e3076.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8765.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8765.JPG"
+  },
+  {
+   "thumb": "thumbs/9d1d798033db.jpg",
+   "src": "web/9d1d798033db.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8767.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8767.JPG"
+  },
+  {
+   "thumb": "thumbs/b2685d4d7591.jpg",
+   "src": "web/b2685d4d7591.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8768.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8768.JPG"
+  },
+  {
+   "thumb": "thumbs/53d112240f54.jpg",
+   "src": "web/53d112240f54.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8771.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8771.JPG"
+  },
+  {
+   "thumb": "thumbs/3b00b0daa731.jpg",
+   "src": "web/3b00b0daa731.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8772.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8772.JPG"
+  },
+  {
+   "thumb": "thumbs/f377c8cfffe5.jpg",
+   "src": "web/f377c8cfffe5.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8775.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8775.JPG"
+  },
+  {
+   "thumb": "thumbs/d40e0e0bd540.jpg",
+   "src": "web/d40e0e0bd540.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8780.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8780.JPG"
+  },
+  {
+   "thumb": "thumbs/13cd2046c60a.jpg",
+   "src": "web/13cd2046c60a.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8781.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8781.JPG"
+  },
+  {
+   "thumb": "thumbs/46ed04b8a67c.jpg",
+   "src": "web/46ed04b8a67c.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8787.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8787.JPG"
+  },
+  {
+   "thumb": "thumbs/b031d5d6a95d.jpg",
+   "src": "web/b031d5d6a95d.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8792.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8792.JPG"
+  },
+  {
+   "thumb": "thumbs/6ec6ed180ffd.jpg",
+   "src": "web/6ec6ed180ffd.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "_DSC8793.JPG",
+   "kind": "show",
+   "original": "photos/_DSC8793.JPG"
+  },
+  {
+   "thumb": "thumbs/9267c7168cbb.jpg",
+   "src": "web/9267c7168cbb.jpg",
+   "w": 800,
+   "h": 454,
+   "name": "복원된 한국 라이브 뮤지컬 무대-1.png",
+   "kind": "show",
+   "original": "photos/복원된 한국 라이브 뮤지컬 무대-1.png"
+  },
+  {
+   "thumb": "thumbs/763732be5bed.jpg",
+   "src": "web/763732be5bed.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "정면 보정된 LED 무대와 퍼포머-2.png",
+   "kind": "show",
+   "original": "photos/정면 보정된 LED 무대와 퍼포머-2.png"
+  },
+  {
+   "thumb": "thumbs/f729c56712cc.jpg",
+   "src": "web/f729c56712cc.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "정면으로 교정된 LED 무대와 퍼포머-1.png",
+   "kind": "show",
+   "original": "photos/정면으로 교정된 LED 무대와 퍼포머-1.png"
+  },
+  {
+   "thumb": "thumbs/18b551cab43d.jpg",
+   "src": "web/18b551cab43d.jpg",
+   "w": 800,
+   "h": 450,
+   "name": "정면으로 담은 LED 무대 공연-2.png",
+   "kind": "show",
+   "original": "photos/정면으로 담은 LED 무대 공연-2.png"
+  },
+  {
+   "thumb": "thumbs/a91bf16cdbba.jpg",
+   "src": "web/a91bf16cdbba.jpg",
+   "w": 800,
+   "h": 533,
+   "name": "정면으로 복원된 LED 무대-3.png",
+   "kind": "show",
+   "original": "photos/정면으로 복원된 LED 무대-3.png"
+  },
+  {
+   "thumb": "thumbs/0cffdd4a97b8.jpg",
+   "src": "web/0cffdd4a97b8.jpg",
+   "w": 464,
+   "h": 261,
+   "name": "하반기_현장사진_브레이크댄스 공연.png",
+   "kind": "show",
+   "original": "photos/하반기_현장사진_브레이크댄스 공연.png"
   }
  ],
  "phototime": [],
@@ -764,8 +1088,17 @@
    "time": "20:00",
    "length": "14:37",
    "season": "2026 하반기",
-   "cover": {"thumb": "videos/2026-12-10_3부/poster.jpg", "src": "videos/2026-12-10_3부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
-   "video": {"type": "file", "src": "videos/2026-12-10_3부/video.mp4"}
+   "cover": {
+    "thumb": "videos/2026-12-10_3부/poster.jpg",
+    "src": "videos/2026-12-10_3부/poster.jpg",
+    "w": 1280,
+    "h": 720,
+    "name": "poster.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "videos/2026-12-10_3부/video.mp4"
+   }
   },
   {
    "title": "조선의 비트",
@@ -775,8 +1108,17 @@
    "time": "15:30",
    "length": "15:47",
    "season": "2026 하반기",
-   "cover": {"thumb": "videos/2026-12-06_1부/poster.jpg", "src": "videos/2026-12-06_1부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
-   "video": {"type": "file", "src": "videos/2026-12-06_1부/video.mp4"}
+   "cover": {
+    "thumb": "videos/2026-12-06_1부/poster.jpg",
+    "src": "videos/2026-12-06_1부/poster.jpg",
+    "w": 1280,
+    "h": 720,
+    "name": "poster.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "videos/2026-12-06_1부/video.mp4"
+   }
   },
   {
    "title": "사이버 비트",
@@ -786,8 +1128,17 @@
    "time": "20:00",
    "length": "15:12",
    "season": "2026 하반기",
-   "cover": {"thumb": "videos/2026-08-08_3부/poster.jpg", "src": "videos/2026-08-08_3부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
-   "video": {"type": "file", "src": "videos/2026-08-08_3부/video.mp4"}
+   "cover": {
+    "thumb": "videos/2026-08-08_3부/poster.jpg",
+    "src": "videos/2026-08-08_3부/poster.jpg",
+    "w": 1280,
+    "h": 720,
+    "name": "poster.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "videos/2026-08-08_3부/video.mp4"
+   }
   },
   {
    "title": "조선의 비트",
@@ -797,8 +1148,17 @@
    "time": "17:40",
    "length": "16:34",
    "season": "2026 하반기",
-   "cover": {"thumb": "videos/2026-07-04_2부/poster.jpg", "src": "videos/2026-07-04_2부/poster.jpg", "w": 1280, "h": 720, "name": "poster.jpg"},
-   "video": {"type": "file", "src": "videos/2026-07-04_2부/video.mp4"}
+   "cover": {
+    "thumb": "videos/2026-07-04_2부/poster.jpg",
+    "src": "videos/2026-07-04_2부/poster.jpg",
+    "w": 1280,
+    "h": 720,
+    "name": "poster.jpg"
+   },
+   "video": {
+    "type": "file",
+    "src": "videos/2026-07-04_2부/video.mp4"
+   }
   }
  ],
  "makings": [
