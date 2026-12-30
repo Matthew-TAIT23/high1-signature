@@ -243,16 +243,18 @@ footer{padding:56px 0 48px;text-align:center}
 footer .logo{height:36px;display:inline-block}
 footer p{margin-top:10px;font-size:14px;color:var(--mute)}
 
-/* 영상 줄 화살표·전체보기 */
-.vhd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.vall{flex:none;color:#fff;font-size:16px;font-weight:700;text-decoration:none;padding:8px 0}.vall:hover{color:var(--yellow)}
-.vline{position:relative}
-.varr{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:999px;border:0;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer;z-index:2}
-.varr::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-top:3px solid #111113;border-right:3px solid #111113}
-.varr.l{left:-24px}.varr.l::after{transform:translate(-30%,-50%) rotate(-135deg)}
-.varr.r{right:-24px}.varr.r::after{transform:translate(-70%,-50%) rotate(45deg)}
-@media(max-width:1340px){.varr.l{left:-12px}.varr.r{right:-12px}}
-@media(max-width:760px){.varr{display:none}.films .vthumbs{grid-template-columns:1fr}}
+/* 영상 줄 오른쪽 아래 화살표·전체보기 */
+.vleft{display:flex;align-items:center;gap:10px}
+.vall{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:#111113;font-size:16px;font-weight:800;text-decoration:none;white-space:nowrap}
+.vall:hover{background:var(--yellow)}
+.vnav{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.varr{position:relative;flex:none;width:44px;height:44px;padding:0;border-radius:999px;border:0;background:#3A3A3E;cursor:pointer}
+.varr::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:3px solid #fff;border-right:3px solid #fff}
+.varr.l::after{transform:translate(-30%,-50%) rotate(-135deg)}
+.varr.r::after{transform:translate(-70%,-50%) rotate(45deg)}
+.varr:hover{background:var(--yellow)}.varr:hover::after{border-color:#111113}
+@media(max-width:760px){.vnav{display:none}.films .vthumbs{grid-template-columns:1fr}
+.vbar{flex-direction:column;align-items:stretch}.vleft .vall{flex:1;justify-content:center;padding:0 12px}}
 .gtop h1 em{font-style:normal;color:var(--yellow)}
 .films{padding-bottom:120px}.films h2{margin-top:48px;font-size:24px;font-weight:800;letter-spacing:-.03em}.films h2 small{margin-left:6px;font-size:16px;font-weight:700;opacity:.6}.films .vthumbs{margin-top:16px}
 /* gallery page */
@@ -405,10 +407,11 @@ function home(){
   ${V.length?`<section class="band" id="videos">
     <div class="wrap">${head('PERFORMANCE FILM','','공연 영상','LED 월 위의 무대를 공연 날짜별로 다시 만나보세요')}
       <div class="vscreen" id="vscreen"></div>
-      <div class="vhd"><p class="vtitle">영상 목록 <em>${V.length}</em></p><a class="vall" href="#films">전체 영상 보기 <span aria-hidden="true">→</span></a></div>
-      <div class="vbar"><div class="vleft"><label class="vsort"><span class="sr">정렬</span><select id="vsort"><option value="new">최신순</option><option value="old">오래된순</option></select></label></div>
+      <p class="vtitle">영상 목록 <em>${V.length}</em></p>
+      <div class="vbar"><div class="vleft"><label class="vsort"><span class="sr">정렬</span><select id="vsort"><option value="new">최신순</option><option value="old">오래된순</option></select></label><a class="vall" href="#films">전체 영상 ${V.length}편 보기 <span aria-hidden="true">→</span></a></div>
         <label class="vdate"><span class="sr">날짜 선택</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><select id="vdate"></select></label></div>
-      <div class="vline"><div class="vthumbs mcar vid" id="vlist"></div>${V.length>1?'<button class="varr l" type="button" id="vprev" aria-label="이전 영상"></button><button class="varr r" type="button" id="vnext" aria-label="다음 영상"></button>':''}</div>
+      <div class="vline"><div class="vthumbs mcar vid" id="vlist"></div></div>
+      ${V.length>1?'<div class="vnav"><button class="varr l" type="button" id="vprev" aria-label="이전 영상"></button><button class="varr r" type="button" id="vnext" aria-label="다음 영상"></button></div>':''}
     </div>
   </section>`:'<span id="videos"></span>'}
 
@@ -418,7 +421,7 @@ function home(){
   </div></section>`:'<span id="promo"></span>'}
 
   ${pick.length?`<section class="sec" id="photos"><div class="wrap">
-    ${head('PHOTO','','현장 사진','관객과 함께한 공연 현장의 순간을 모았습니다',`<a class="more" href="#gallery">전체 사진 ${all.length}장 보기 <span aria-hidden="true">→</span></a>`)}
+    ${head('PHOTO','','현장 사진','관객과 함께한 공연 현장의 순간을 모았습니다')}
     <div class="body mosaic n${pick.length}">${pick.map((p,i)=>{const more=i===2&&pickAll.length>3;return `<button type="button" data-i="${i}" aria-label="${more?'전체 사진 보기':esc(p.label)+' 사진 크게 보기'}"><img loading="lazy" src="${url(p.src)}" alt="${esc(p.label)} 공연 현장">${more?`<span class="rest">+${all.length-2}<small>전체 보기</small></span>`:''}</button>`}).join('')}</div>
   </div></section>`:'<span id="photos"></span>'}
 
