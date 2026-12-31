@@ -515,15 +515,6 @@
    "original": "photos/04.jpg"
   },
   {
-   "thumb": "thumbs/e15905a6dd1a.jpg",
-   "src": "web/e15905a6dd1a.jpg",
-   "w": 600,
-   "h": 800,
-   "name": "05.jpg",
-   "kind": "show",
-   "original": "photos/05.jpg"
-  },
-  {
    "thumb": "thumbs/35a4c27b02be.jpg",
    "src": "web/35a4c27b02be.jpg",
    "w": 800,
@@ -675,15 +666,6 @@
    "name": "22.jpg",
    "kind": "show",
    "original": "photos/22.jpg"
-  },
-  {
-   "thumb": "thumbs/e896d389063e.jpg",
-   "src": "web/e896d389063e.jpg",
-   "w": 600,
-   "h": 800,
-   "name": "23.jpg",
-   "kind": "show",
-   "original": "photos/23.jpg"
   },
   {
    "thumb": "thumbs/4d8965b992a6.jpg",
